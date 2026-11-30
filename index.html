@@ -10811,22 +10811,27 @@ if(typeof module!=='undefined') module.exports = { buildVivoDashboard };
       const CORES = {}; MODS.forEach(p=>{ const set = new Set(); lojas.forEach(s=>((q(s,p).colors)||[]).forEach(x=>{ if(x.color && x.color!=='N/D' && ((x.estoque||0)+(x.transferencia||0)+(x.sales_30||0))>0) set.add(x.color); })); CORES[p] = [...set].sort(); });
       const corNm = c=>String(c).toLowerCase().replace(/(^|\s)\S/g,m=>m.toUpperCase());
       const C = (v,s)=>({v, s}); const N = (v,s)=>({v: (v==null?'':v), s: s||'num'});
+      const MES = (DATA.meta.reference_date||'').slice(0,7);
+      const FORA = {}; (DATA.foraCadastro||[]).forEach(f=>{ if(f.acc || !MODS.includes(f.p) || !((f.q||0)+(f.t||0))) return; const o = FORA[f.center] || (FORA[f.center] = {k:f.center, n:f.desc, uf:f.uf, rg:f.rg, tipo:f.tipo, m:{}}); const z = o.m[f.p] || (o.m[f.p] = {e:0,t:0,v:0}); z.e += f.q||0; z.t += f.t||0; });
+      (DATA.allDev||[]).forEach(x=>{ if((x.ch==='OUTRA'||x.ch==='REV') && x.k && FORA[x.k] && x.d.startsWith(MES) && MODS.includes(x.p)){ const z = FORA[x.k].m[x.p] || (FORA[x.k].m[x.p] = {e:0,t:0,v:0}); z.v += x.q; } });
+      const foraDe = r=> Object.values(FORA).filter(o=>o.rg===r).map(o=>({o, e:MODS.reduce((a,p)=>a+((o.m[p]||{}).e||0),0), t:MODS.reduce((a,p)=>a+((o.m[p]||{}).t||0),0), v:MODS.reduce((a,p)=>a+((o.m[p]||{}).v||0),0)})).sort((a,b)=>b.e-a.e || b.v-a.v);
       const sheets = [];
       // ---- Resumo ----
-      { const rows = [], merges = []; const nc = 2 + MODS.length + 6;
+      { const rows = [], merges = []; const nc = 2 + MODS.length + 7;
         rows.push([C(`Estoque Jovi × Vivo por regional`, 'title')]); merges.push(`A1:${String.fromCharCode(64+Math.min(nc,26))}1`);
         rows.push([C(`Base de estoque ${sdBR} (LVUT) · venda do mês (01 a ${vdBR}) · ${lojas.length} lojas do cadastro · aparelhos`, 'sub')]);
         rows.push([]);
-        rows.push([C('Regional','hd'), C('Lojas','hd'), ...MODS.map(p=>C(`${short(p)}\nestoque loja`,'hd')), C('Total em loja','hd'), C('Em trânsito','hd'), C('No CD','hdg'), C('Venda no mês','hd'), C('DoS loja (dias)','hd'), C('Lojas c/ modelo zerado','hd')]);
-        const T = {n:0, m:{}, e:0, t:0, cd:0, v:0, z:0};
+        rows.push([C('Regional','hd'), C('Lojas','hd'), ...MODS.map(p=>C(`${short(p)}\nestoque loja`,'hd')), C('Total em loja','hd'), C('Em trânsito','hd'), C('No CD','hdg'), C('Venda no mês','hd'), C('DoS loja (dias)','hd'), C('Lojas c/ modelo zerado','hd'), C('Estoque em lojas fora do cluster','hd')]);
+        const T = {n:0, m:{}, e:0, t:0, cd:0, v:0, z:0, f:0};
         REGS.forEach(r=>{ const L = lojas.filter(s=>s.regional===r); const reg = (DATA.regionals||[]).find(x=>x.regional===r || x.name===r) || {};
           const m = MODS.map(p=>L.reduce((a,s)=>a+(q(s,p).estoque||0),0)); const e = m.reduce((a,b)=>a+b,0);
           const t = L.reduce((a,s)=>a+MODS.reduce((b,p)=>b+(q(s,p).transferencia||0),0),0); const v = L.reduce((a,s)=>a+MODS.reduce((b,p)=>b+(q(s,p).sales_month||0),0),0);
           const cd = MODS.reduce((a,p)=>a+((reg.cd_stock_by_product||{})[p]||0),0);
           const z = L.filter(s=>MODS.some(p=>inCl(s,p) && !PRE.has(p) && (q(s,p).estoque||0)<=0)).length;
-          rows.push([C(r,'txtb'), N(L.length), ...m.map(x=>N(x)), N(e,'numb'), N(t), N(cd,'numg'), N(v), N(dos(e,v)), N(z, z?'zero':'num')]);
-          T.n+=L.length; MODS.forEach((p,i)=>T.m[p]=(T.m[p]||0)+m[i]); T.e+=e; T.t+=t; T.cd+=cd; T.v+=v; T.z+=z; });
-        rows.push([C('Total','ttxt'), N(T.n,'tnum'), ...MODS.map(p=>N(T.m[p],'tnum')), N(T.e,'tnum'), N(T.t,'tnum'), N(T.cd,'tnumg'), N(T.v,'tnum'), N(dos(T.e,T.v),'tnum'), N(T.z,'tnum')]);
+          const fe = foraDe(r).reduce((a,x)=>a+x.e,0);
+          rows.push([C(r,'txtb'), N(L.length), ...m.map(x=>N(x)), N(e,'numb'), N(t), N(cd,'numg'), N(v), N(dos(e,v)), N(z, z?'zero':'num'), N(fe)]);
+          T.f+=fe; T.n+=L.length; MODS.forEach((p,i)=>T.m[p]=(T.m[p]||0)+m[i]); T.e+=e; T.t+=t; T.cd+=cd; T.v+=v; T.z+=z; });
+        rows.push([C('Total','ttxt'), N(T.n,'tnum'), ...MODS.map(p=>N(T.m[p],'tnum')), N(T.e,'tnum'), N(T.t,'tnum'), N(T.cd,'tnumg'), N(T.v,'tnum'), N(dos(T.e,T.v),'tnum'), N(T.z,'tnum'), N(T.f,'tnum')]);
         // bloco por cor
         { const L1 = c=>{ let s='', n=c+1; while(n>0){ const m=(n-1)%26; s=String.fromCharCode(65+m)+s; n=Math.floor((n-1)/26); } return s; };
           rows.push([]); rows.push([C('Estoque em loja por cor','sec')]);
@@ -10836,8 +10841,8 @@ if(typeof module!=='undefined') module.exports = { buildVivoDashboard };
           REGS.forEach(r=>{ const L = lojas.filter(s=>s.regional===r); const row = [C(r,'txtb'), C('','txt')]; merges.push(`A${rows.length+1}:B${rows.length+1}`);
             MODS.forEach(p=>CORES[p].forEach(c=>{ const v = L.reduce((a,s)=>a+(cq(s,p,c).estoque||0),0); row.push(N(v)); })); rows.push(row); });
           const tr = [C('Total','ttxt'), C('','ttxt')]; merges.push(`A${rows.length+1}:B${rows.length+1}`); MODS.forEach(p=>CORES[p].forEach(c=>tr.push(N(lojas.reduce((a,s)=>a+(cq(s,p,c).estoque||0),0),'tnum')))); rows.push(tr); }
-        rows.push([]); rows.push([C('Abas seguintes: uma por regional (loja a loja, por modelo e por cor) e uma do CD. Vermelho = modelo/cor do cluster zerado na loja · cinza = fora do cluster.','sub')]);
-        sheets.push({name:'Resumo', tab:'3A0059', rows, merges, cols:[12,8,...MODS.map(()=>13),13,12,11,12,13,14], heights:{0:26, 3:32}, freeze:{r:4,c:1}}); }
+        rows.push([]); rows.push([C('Abas seguintes: uma por regional (loja a loja, por modelo e por cor) e uma do CD. Vermelho = modelo/cor do cluster zerado na loja · cinza = fora do cluster. Lojas fora do cluster (fora das 70) com estoque Jovi aparecem no fim de cada aba de regional.','sub')]);
+        sheets.push({name:'Resumo', tab:'3A0059', rows, merges, cols:[12,8,...MODS.map(()=>13),13,12,11,12,13,14,16], heights:{0:26, 3:42}, freeze:{r:4,c:1}}); }
       // ---- uma aba por regional ----
       REGS.forEach(r=>{
         const L = lojas.filter(s=>s.regional===r).map(s=>({s, e:MODS.reduce((a,p)=>a+(q(s,p).estoque||0),0), t:MODS.reduce((a,p)=>a+(q(s,p).transferencia||0),0), v:MODS.reduce((a,p)=>a+(q(s,p).sales_month||0),0)})).sort((a,b)=>b.v-a.v || b.e-a.e || a.s.name.localeCompare(b.s.name));
@@ -10852,12 +10857,23 @@ if(typeof module!=='undefined') module.exports = { buildVivoDashboard };
         for(let i=0;i<fixed;i++) merges.push(`${L1(i)}4:${L1(i)}5`); h2.forEach((c,i)=>{ if(c==null) h2[i] = C('', 'hd'); });
         rows.push(h1); rows.push(h2);
         L.forEach(({s,e,t,v})=>{ const row = [C(s.code,'txt'), C(s.name,'txtb'), C(s.uf||'','txt'), C(s.core?'CORE':'','core'), C(s.promotor||'','txt')];
-          MODS.forEach(p=>{ if(!inCl(s,p) && !(q(s,p).estoque||q(s,p).sales_month)){ const c0 = row.length; merges.push(`${L1(c0)}${rows.length+1}:${L1(c0+2)}${rows.length+1}`); row.push(C('fora do cluster','fora'), C('','fora'), C('','fora')); return; }
+          MODS.forEach(p=>{ if(!inCl(s,p) && !(q(s,p).estoque||q(s,p).transferencia||q(s,p).sales_month)){ const c0 = row.length; merges.push(`${L1(c0)}${rows.length+1}:${L1(c0+2)}${rows.length+1}`); row.push(C('fora do cluster','fora'), C('','fora'), C('','fora')); return; }
             const x = q(s,p), es = x.estoque||0; row.push(N(es, es<=0 && !PRE.has(p) ? 'zero' : 'num'), N(x.transferencia||0), N(x.sales_month||0)); });
           const d = dos(e,v); row.push(N(e,'numb'), N(t), N(v), d==null ? C(e?'sem venda':'—','nv') : N(d)); rows.push(row); });
         const tot = [C('','ttxt'), C(`Total ${r}`,'ttxt'), C('','ttxt'), C('','ttxt'), C('','ttxt')];
         MODS.forEach(p=>{ tot.push(N(L.reduce((a,o)=>a+(q(o.s,p).estoque||0),0),'tnum'), N(L.reduce((a,o)=>a+(q(o.s,p).transferencia||0),0),'tnum'), N(L.reduce((a,o)=>a+(q(o.s,p).sales_month||0),0),'tnum')); });
         const E = L.reduce((a,o)=>a+o.e,0), Tt = L.reduce((a,o)=>a+o.t,0), V = L.reduce((a,o)=>a+o.v,0); tot.push(N(E,'tnum'), N(Tt,'tnum'), N(V,'tnum'), N(dos(E,V),'tnum')); rows.push(tot);
+        { const FL = foraDe(r);
+          if(FL.length){ rows.push([]); rows.push([C(`Lojas fora do cluster com estoque Jovi — Regional ${r} (lojas Vivo e revendas EA fora das 70)`,'sec')]);
+            FL.forEach(({o,e,t,v})=>{ const row = [C(o.k,'fora'), C(o.n,'txtb'), C(o.uf||'','txt'), C(o.tipo||'','fora'), C('fora do cluster','fora')];
+              MODS.forEach(p=>{ const z = o.m[p]||{e:0,t:0,v:0}; row.push(N(z.e), N(z.t), N(z.v)); });
+              const d = dos(e,v); row.push(N(e,'numb'), N(t), N(v), d==null ? C(e?'sem venda':'—','nv') : N(d)); rows.push(row); });
+            const ft = [C('','ttxt'), C(`Total fora do cluster ${r}`,'ttxt'), C('','ttxt'), C('','ttxt'), C('','ttxt')];
+            MODS.forEach(p=>{ ft.push(N(FL.reduce((a,x)=>a+((x.o.m[p]||{}).e||0),0),'tnum'), N(FL.reduce((a,x)=>a+((x.o.m[p]||{}).t||0),0),'tnum'), N(FL.reduce((a,x)=>a+((x.o.m[p]||{}).v||0),0),'tnum')); });
+            const FE = FL.reduce((a,x)=>a+x.e,0), FT = FL.reduce((a,x)=>a+x.t,0), FV = FL.reduce((a,x)=>a+x.v,0); ft.push(N(FE,'tnum'), N(FT,'tnum'), N(FV,'tnum'), N(dos(FE,FV),'tnum')); rows.push(ft);
+            const gt = [C('','ttxt'), C(`Total ${r} (cluster + fora)`,'ttxt'), C('','ttxt'), C('','ttxt'), C('','ttxt')];
+            MODS.forEach(p=>{ gt.push(N(L.reduce((a,x)=>a+(q(x.s,p).estoque||0),0)+FL.reduce((a,x)=>a+((x.o.m[p]||{}).e||0),0),'tnum'), N(L.reduce((a,x)=>a+(q(x.s,p).transferencia||0),0)+FL.reduce((a,x)=>a+((x.o.m[p]||{}).t||0),0),'tnum'), N(L.reduce((a,x)=>a+(q(x.s,p).sales_month||0),0)+FL.reduce((a,x)=>a+((x.o.m[p]||{}).v||0),0),'tnum')); });
+            gt.push(N(E+FE,'tnum'), N(Tt+FT,'tnum'), N(V+FV,'tnum'), N(dos(E+FE,V+FV),'tnum')); rows.push(gt); } }
         rows.push([]); rows.push([C('Vermelho = modelo do cluster zerado na loja · cinza = modelo fora do cluster da loja · DoS = estoque ÷ venda média diária do mês (venda do mês ÷ dias corridos).','sub')]);
         // estoque por cor (loja a loja)
         { rows.push([]); rows.push([C(`Estoque por cor — Regional ${r}`,'sec')]);
