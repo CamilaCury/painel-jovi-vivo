@@ -2242,6 +2242,7 @@
       </div>
       <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
         <label class="jm-mes">Mês <select id="jm-month" class="aa-sel"></select></label>
+        <label class="jm-mes">Dia <select id="jm-day" class="aa-sel"></select></label>
         <button type="button" id="jm-core-toggle" class="badge badge-blue" style="cursor:pointer; border:none; font-size:11.5px; padding:5px 11px;">Somente lojas Core</button>
       </div>
     </div>
@@ -4962,7 +4963,7 @@ if(typeof module!=='undefined') module.exports = { buildVivoDashboard };
 "MODELO":"MODEL","ESTOQUE":"STOCK","TOTAL LOJAS":"TOTAL STORES","ANÁLISE":"ANALYSIS","LOJA":"STORE","TRÂNSITO":"TRANSIT","LOJAS":"STORES","ESTOQUE ":"STOCK","% ESTQ":"% STK","Estoque % (overall)":"Stock % (overall)","Sell out %":"Sell-out %","Delta":"Delta","Referência de produtividade":"Productivity benchmark","Potencial se virassem full time":"Potential if they became full time","Potencial com promotor part time":"Potential with a part-time promoter",
 "Cadastre os TARGETs no botão":"Enter TARGETs with the","Metas do mês":"Monthly targets",", suba um Excel em":" button, upload an Excel with","Enviar meta":"Upload target","Legenda · como calculamos os números do painel":"Legend · how the dashboard numbers are calculated",
 "Comparativo entre regionais":"Regional comparison","% do total":"% of total","Vendas mês":"Month sales","Projeção mês":"Month projection","Sell-out por regional":"Sell-out by regional","Barra é o volume; o número em cima é a participação da regional no total nacional daquele mês.":"Bar is volume; the number on top is the regional's share of the national total that month.",
-"Somente lojas Core":"Core stores only","Vendas do mês":"Month sales","DoS geral":"Overall DoS","giro dos últimos dias vs. estoque total":"recent turnover vs. total stock","Month Sales — share por regional":"Month Sales — share by regional","Vendas por regional (mês)":"Sales by regional (month)","Mix de modelos (mês, rede toda)":"Model mix (month, whole network)","Vendas por regional × modelo":"Sales by regional × model",
+"Somente lojas Core":"Core stores only","Vendas do mês":"Month sales","Vendas do dia":"Day sales","dia anterior":"previous day","Variação vs. dia anterior":"Change vs. previous day","DoS geral":"Overall DoS","giro dos últimos dias vs. estoque total":"recent turnover vs. total stock","Month Sales — share por regional":"Month Sales — share by regional","Vendas por regional (mês)":"Sales by regional (month)","Mix de modelos (mês, rede toda)":"Model mix (month, whole network)","Vendas por regional × modelo":"Sales by regional × model",
 "Mês vigente. Quanto mais forte o azul, maior o valor na linha. Não temos dados de venda de concorrentes (ex: OPPO) nessa base, então essa coluna fica fora — se você tiver essa planilha à parte, me manda que eu incluo.":"Current month. The stronger the color, the higher the value in the row. This file has no competitor sales (e.g. OPPO), so that column is left out.",
 "Mês vigente":"Current month","Mês anterior":"Previous month","Estoque por regional":"Stock by regional","Vendas (mês)":"Sales (month)","DoS (dias)":"DoS (days)","Regional × modelo × estoque":"Regional × model × stock","Um bloco por regional, com subtotal, e o total por modelo no fim. A coluna de DoS tem escala de cor: verde é enxuto, vermelho é pesado.":"One block per regional, with a subtotal, and the total by model at the end. DoS is color-scaled: green is lean, red is heavy.",
 "Vendas do mês vigente.":"Current-month sales.","Lojas ranqueadas por regional":"Ranked stores by regional","Lojas ranqueadas":"Ranked stores","Total de lojas":"Total stores","% ranqueado":"% ranked","Sell-through e giro do canal — Lojas Core":"Sell-through and channel turnover — Core stores","Cód. loja":"Store code","Listada":"Listed","Vendas mês vigente":"Current-month sales","Estoque CD (regional)":"DC stock (regional)","Lojas Core por regional":"Core stores by regional","Nº lojas Core":"No. Core stores","Nº lojas listadas":"No. listed stores","% listado":"% listed",
@@ -9286,7 +9287,7 @@ if(typeof module!=='undefined') module.exports = { buildVivoDashboard };
 
   // ---- seletor de mês do Jovi Mensal: mês em andamento = cálculo normal; mês passado = venda do mês
   // escolhido (e do anterior a ele) pela base completa de aparelhos; estoque/CD/DoS ficam na posição atual
-  let jmMonth = '';
+  let jmMonth = '', jmDay = '';
   function renderJoviMensal(storesIn){
     const m = DATA.meta, REFm = m.reference_date.slice(0,7);
     const all = DATA.devSalesAll||[];
@@ -9299,9 +9300,29 @@ if(typeof module!=='undefined') module.exports = { buildVivoDashboard };
     const sel = document.getElementById('jm-month');
     if(sel){
       sel.innerHTML = yms.slice().reverse().map(ym=>`<option value="${ym}"${ym===jmMonth?' selected':''}>${lab(ym)}${ym===REFm?' (em andamento)':''}</option>`).join('');
-      if(!sel._w){ sel._w = 1; sel.addEventListener('change', ()=>{ jmMonth = sel.value; renderJoviMensal(baseStores()); }); }
+      if(!sel._w){ sel._w = 1; sel.addEventListener('change', ()=>{ jmMonth = sel.value; jmDay = ''; renderJoviMensal(baseStores()); }); }
     }
     const note = document.getElementById('jm-month-note');
+    const EN = typeof bvEN==='function' && bvEN();
+    { const ds = [...new Set(all.filter(r=>r.d.slice(0,7)===jmMonth && r.d<=m.reference_date).map(r=>r.d))].sort().reverse();
+      if(jmDay && !ds.includes(jmDay)) jmDay = '';
+      const dsel = document.getElementById('jm-day');
+      if(dsel){ dsel.innerHTML = `<option value="">${EN?'Whole month':'Mês todo'}</option>` + ds.map(d=>`<option value="${d}"${d===jmDay?' selected':''}>${d.slice(8,10)}/${d.slice(5,7)}</option>`).join('');
+        if(!dsel._w){ dsel._w = 1; dsel.addEventListener('change', ()=>{ jmDay = dsel.value; renderJoviMensal(baseStores()); }); } } }
+    if(jmDay){
+      const dd = new Date(jmDay+'T00:00:00Z'); dd.setUTCDate(dd.getUTCDate()-1); const pd = dd.toISOString().slice(0,10);
+      const fd = x => x.slice(8,10)+'/'+x.slice(5,7)+'/'+x.slice(0,4), byD = {};
+      all.forEach(r=>{ if(r.d!==jmDay && r.d!==pd) return; const o = byD[r.k] || (byD[r.k] = {}); const t = o[r.d] || (o[r.d] = {_:0}); t[r.p] = (t[r.p]||0) + r.q; t._ += r.q; });
+      const gd = (k,d,p) => ((byD[k]||{})[d]||{})[p||'_'] || 0;
+      const clonesD = storesIn.map(s=>({ ...s, sales_month:gd(s.code,jmDay), sales_month_prev:gd(s.code,pd), sales_month_prev_full:gd(s.code,pd),
+        products:(s.products||[]).map(p=>({ ...p, sales_month:gd(s.code,jmDay,p.product), sales_month_prev_full:gd(s.code,pd,p.product) })) }));
+      if(note) note.innerHTML = EN ? `Showing only <b>${fd(jmDay)}</b> compared with ${fd(pd)} — in this view, "month" columns are the selected day. Stock, DC and DoS are the current position.`
+        : `Mostrando só o dia <b>${fd(jmDay)}</b> comparado com ${fd(pd)} — nesta visão, onde está "mês" leia "dia". Estoque, CD e DoS são da posição atual.`;
+      const save = { days_elapsed:m.days_elapsed, prev_month_label:m.prev_month_label, month_label:m.month_label };
+      m.days_elapsed = 1; m.prev_month_label = fd(pd); m.month_label = fd(jmDay);
+      try{ renderJoviMensalBase(clonesD); } finally { Object.assign(m, save); }
+      return;
+    }
     if(jmMonth===REFm){ if(note) note.textContent = ''; return renderJoviMensalBase(storesIn); }
     const pv = prevOf(jmMonth), by = {};
     all.forEach(r=>{ const ym = r.d.slice(0,7); if(ym!==jmMonth && ym!==pv) return; const o = by[r.k] || (by[r.k] = {}); const t = o[ym] || (o[ym] = {_:0}); t[r.p] = (t[r.p]||0) + r.q; t._ += r.q; });
@@ -9358,9 +9379,9 @@ if(typeof module!=='undefined') module.exports = { buildVivoDashboard };
     const dosGeral = (totalMonth/meta.days_elapsed)>0 ? Math.round(totalEstoque/(totalMonth/meta.days_elapsed)*10)/10 : null;
     function kpi(label, val, sub){ return `<div class="kpi-card"><div class="kpi-label">${label}</div><div class="kpi-value">${val}</div><div class="kpi-note" style="color:var(--ink-500); font-size:10.5px;">${sub||''}</div></div>`; }
     document.getElementById('jm-national-kpis').innerHTML =
-      kpi('Vendas do mês', fmtInt(totalMonth), `dia 1 a ${meta.days_elapsed}`) +
-      kpi(`Vendas ${meta.prev_month_label}`, fmtInt(totalMonthPrev), 'mês fechado') +
-      kpi('Variação MoM', pctStr(totalMonthPrev>0?Math.round((totalMonth-totalMonthPrev)/totalMonthPrev*1000)/10:null)) +
+      (jmDay ? kpi('Vendas do dia', fmtInt(totalMonth), meta.month_label) : kpi('Vendas do mês', fmtInt(totalMonth), `dia 1 a ${meta.days_elapsed}`)) +
+      kpi(`Vendas ${meta.prev_month_label}`, fmtInt(totalMonthPrev), jmDay ? 'dia anterior' : 'mês fechado') +
+      kpi(jmDay ? 'Variação vs. dia anterior' : 'Variação MoM', pctStr(totalMonthPrev>0?Math.round((totalMonth-totalMonthPrev)/totalMonthPrev*1000)/10:null)) +
       kpi('Estoque no canal', fmtInt(totalEstoque), 'loja + CD') +
       kpi('DoS geral', dosGeral!==null?dosGeral+' dias':'—', 'giro dos últimos dias vs. estoque total');
 
