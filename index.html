@@ -1,4 +1,7 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.jsl-dia{display:inline-flex;align-items:center;gap:6px;cursor:pointer;}
+.jsl-dia input{border:0;background:transparent;font:inherit;color:inherit;padding:0;width:118px;cursor:pointer;}
+.jsl-dia.on input{color:#fff;color-scheme:dark;}
+</style></head><body>
 <title>Painel Jovi × Vivo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2336,6 +2339,8 @@
       </div>
       <div class="jsl-ctrl">
         <div class="cr-chips" id="jsl-presets" style="margin:0;"><span class="jsl-step">Atalhos</span>
+          <button type="button" class="cr-chip" data-p="d1">Último dia</button>
+          <label class="cr-chip jsl-dia" id="jsl-dia-l" title="Escolha um dia: mostra só esse dia e compara com o dia anterior"><span>Dia</span><input type="date" id="jsl-dia"></label>
           <button type="button" class="cr-chip" data-p="wcur">Semana atual</button>
           <button type="button" class="cr-chip" data-p="wprev">Semana passada</button>
           <button type="button" class="cr-chip" data-p="w2">Últimas 2 semanas</button>
@@ -4989,7 +4994,7 @@ if(typeof module!=='undefined') module.exports = { buildVivoDashboard };
 ["▲ Maiores altas","▲ Biggest gains"],["▼ Maiores quedas","▼ Biggest drops"],["Nenhuma loja subiu.","No store rose."],["Nenhuma loja caiu.","No store fell."],["▲ Subiram","▲ Rose"],["▼ Caíram","▼ Fell"],["= Estáveis","= Stable"],["= Manteve a venda","= Kept sales"],["MANTEVE A VENDA","KEPT SALES"],["Todas","All"],
 ["Total no período","Total in period"],["Período ant.","Prev. period"],["Variação","Change"],["SUBIU","ROSE"],["VOLTOU","BACK"],["VOLTOU A VENDER","SELLING AGAIN"],["CAIU","FELL"],["ZEROU","NO SALES"],["ESTÁVEL","STABLE"],["SEM VENDA","NO SALES"],["Dia a dia no período","Day by day in the period"],["Período anterior","Previous period"],
 ["Vendas por loja no período","Sales by store in the period"],["Escolha o período e com o que comparar. Clique numa loja para ver o dia a dia. Só aparelhos das lojas do cadastro; respeita os filtros da barra lateral.","Pick the period and what to compare it with. Click a store to see day by day. Devices only, registered stores; follows the sidebar filters."],["Escolha o período (atalhos ou datas). Cada loja mostra o total e os produtos vendidos; clique na linha para ver dia a dia. Só aparelhos, lojas do cadastro. Respeita os filtros de regional e modelo.","Pick the period (shortcuts or dates). Each store shows its total and the products sold; click a row to see day by day. Devices only, registered stores. Follows the regional and model filters."],
-["Semana atual","Current week"],["Semana passada","Last week"],["Últimas # semanas","Last # weeks"],["Mês atual","Current month"],["Mês passado","Last month"],["De","From"],["Até","To"],["Só lojas Core","Core stores only"],["Mostrar lojas sem venda","Show stores with no sales"],["⬇ Exportar CSV","⬇ Export CSV"],
+["Último dia","Last day"],["Dia","Day"],["Semana atual","Current week"],["Semana passada","Last week"],["Últimas # semanas","Last # weeks"],["Mês atual","Current month"],["Mês passado","Last month"],["De","From"],["Até","To"],["Só lojas Core","Core stores only"],["Mostrar lojas sem venda","Show stores with no sales"],["⬇ Exportar CSV","⬇ Export CSV"],
 ["Vendas no período","Sales in the period"],["Lojas com venda","Stores with sales"],["# de #","# of #"],["#% das lojas","#% of stores"],["Média por loja com venda","Average per selling store"],["un. no período","units in the period"],["Produto mais vendido","Top product"],["Loja que mais vendeu","Top store"],["Produtos vendidos","Products sold"],["Total (# lojas)","Total (# stores)"],["Sem venda no período.","No sales in the period."],["Nenhuma venda nesse período.","No sales in this period."],["sem venda","no sales"],
 ["Mês","Month"],["#/# (em andamento)","#/# (in progress)"],
 ["Modelos","Models"],["Estoque loja","Store stock"],["ZERADA · A CAMINHO","ZERO · ON THE WAY"],["ZERADA · SEM REPOSIÇÃO","ZERO · NO REPLENISHMENT"],["REPOSIÇÃO A CAMINHO","REPLENISHMENT ON THE WAY"],["Nenhuma loja zerada e nada em trânsito nesse recorte.","No zero-stock stores and nothing in transit in this selection."],
@@ -9497,6 +9502,7 @@ if(typeof module!=='undefined') module.exports = { buildVivoDashboard };
   function jslMon(iso){ const d = new Date(iso+'T00:00:00Z'); return jslAdd(iso, -((d.getUTCDay()+6)%7)); }
   function jslPresetRange(p){
     const ref = DATA.meta.reference_date, wk = jslMon(ref);
+    if(p==='d1') return [ref, ref];
     if(p==='wcur') return [wk, ref];
     if(p==='wprev') return [jslAdd(wk,-7), jslAdd(wk,-1)];
     if(p==='w2') return [jslAdd(wk,-7), ref];
@@ -9532,6 +9538,7 @@ if(typeof module!=='undefined') module.exports = { buildVivoDashboard };
       [de, ate].forEach(i=>i.addEventListener('change', ()=>{ jslPreset = 'custom'; jslDe = de.value; jslAte = ate.value; if(jslDe && jslAte && jslDe>jslAte){ const t=jslDe; jslDe=jslAte; jslAte=t; } jslOpen.clear(); rr(); }));
       const cde = document.getElementById('jsl-cde'), cate = document.getElementById('jsl-cate');
       [cde, cate].forEach(i=>i.addEventListener('change', ()=>{ jslCmpCustom = true; jslCDe = cde.value; jslCAte = cate.value; if(jslCDe && jslCAte && jslCDe>jslCAte){ const t=jslCDe; jslCDe=jslCAte; jslCAte=t; } rr(); }));
+      { const di = document.getElementById('jsl-dia'); di.addEventListener('change', ()=>{ if(!di.value) return; jslPreset = 'dia'; jslDe = jslAte = di.value; jslCmpCustom = false; jslOpen.clear(); rr(); }); }
       document.getElementById('jsl-cauto').addEventListener('click', ()=>{ jslCmpCustom = false; rr(); });
       const wkIn = document.getElementById('jsl-wk'), cwkIn = document.getElementById('jsl-cwk');
       const applyWk = (inp, cmp) => { const r = jslWeekRange(inp.value); if(!r){ inp.classList.add('bad'); return; } inp.classList.remove('bad');
@@ -9543,7 +9550,8 @@ if(typeof module!=='undefined') module.exports = { buildVivoDashboard };
       panel.addEventListener('click', e=>{ const tr = e.target.closest('[data-code]'); if(!tr || !panel.contains(tr)) return; const c = tr.dataset.code; if(tr.closest('.jsl-mov')){ jslOpen.clear(); jslOpen.add(c); jslFlt='all'; q.value=''; rr(); const row = document.querySelector(`#jsl-b tr[data-code="${c}"]`); if(row) row.scrollIntoView({behavior:'smooth', block:'center'}); return; } jslOpen.has(c) ? jslOpen.delete(c) : jslOpen.add(c); rr(); });
       document.getElementById('jsl-csv').addEventListener('click', ()=>{ const t = panel._csv; if(t) saveCsv(`vendas_lojas_${jslDe}_a_${jslAte}.csv`, t); });
     }
-    if(jslPreset !== 'custom' || !jslDe || !jslAte) [jslDe, jslAte] = jslPresetRange(jslPreset==='custom' ? 'wcur' : jslPreset);
+    if((jslPreset !== 'custom' && jslPreset !== 'dia') || !jslDe || !jslAte) [jslDe, jslAte] = jslPresetRange((jslPreset==='custom'||jslPreset==='dia') ? 'wcur' : jslPreset);
+    { const di = document.getElementById('jsl-dia'), ref = DATA.meta.reference_date; di.max = ref; if(document.activeElement!==di) di.value = (jslDe===jslAte && (jslPreset==='dia'||jslPreset==='d1'||jslPreset==='custom')) ? jslDe : ''; document.getElementById('jsl-dia-l').classList.toggle('on', jslPreset==='dia' || (jslPreset==='custom' && jslDe===jslAte)); }
     de.value = jslDe; ate.value = jslAte;
     document.querySelectorAll('#jsl-presets [data-p]').forEach(b=>b.classList.toggle('on', b.dataset.p===jslPreset));
     // período anterior de mesmo tamanho, logo antes (ex.: semana passada × a semana antes dela)
@@ -9627,9 +9635,9 @@ if(typeof module!=='undefined') module.exports = { buildVivoDashboard };
     document.getElementById('jsl-fora').innerHTML = '';
     const dd2 = (x,y)=>`${fmtDate(x).slice(0,5)} a ${fmtDate(y)}`;
     document.getElementById('jsl-kpis').innerHTML = `<div class="jsl-vs">
-      <div class="jsl-vbox a"><span>① Período</span><b>${fmtInt(T)} <small>un.</small></b><em>${dd2(jslDe,jslAte)} · ${nDias} dias · ${fmtInt(comVenda)} lojas venderam</em></div>
+      <div class="jsl-vbox a"><span>① Período</span><b>${fmtInt(T)} <small>un.</small></b><em>${dd2(jslDe,jslAte)} · ${nDias} ${nDias===1?'dia':'dias'} · ${fmtInt(comVenda)} lojas venderam</em></div>
       <div class="jsl-vmid ${cls(T-TP)}"><b>${gT===null?(T>0?'novo':'—'):pctTxt(gT)}</b><span>${T-TP>0?'+':''}${fmtInt(T-TP)} un.</span></div>
-      <div class="jsl-vbox b"><span>② Comparado</span><b>${fmtInt(TP)} <small>un.</small></b><em>${dd2(pDe,pAte)} · ${nDiasP} dias · ${fmtInt(comVendaP)} lojas venderam</em></div>
+      <div class="jsl-vbox b"><span>② Comparado</span><b>${fmtInt(TP)} <small>un.</small></b><em>${dd2(pDe,pAte)} · ${nDiasP} ${nDiasP===1?'dia':'dias'} · ${fmtInt(comVendaP)} lojas venderam</em></div>
       <div class="jsl-vstats">
         <div class="up"><b>${fmtInt(cnt('up'))}</b> lojas subiram</div>
         <div class="down"><b>${fmtInt(cnt('down'))}</b> lojas caíram</div>
