@@ -1,6 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.jsl-dia{display:inline-flex;align-items:center;gap:6px;cursor:pointer;}
 .jsl-dia input{border:0;background:transparent;font:inherit;color:inherit;padding:0;width:118px;cursor:pointer;}
 .jsl-dia.on input{color:#fff;color-scheme:dark;}
+table.oj-sim{width:100%;} table.oj-sim td, table.oj-sim th{font-size:12px;} table.oj-sim tr.oj-sim-tot td{border-top:2px solid var(--ink-300,#c9c9d6); background:var(--bg-soft,#f6f4fb);}
 </style></head><body>
 <title>Painel Jovi × Vivo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2100,6 +2101,10 @@
     </div>
     <div class="kpi-strip" id="oj-kpis" style="margin-bottom:14px;"></div>
     <div id="oj-trend" style="margin-bottom:14px;"></div>
+    <div class="panel" style="margin-bottom:14px;">
+      <div class="panel-head"><div class="panel-title">Jovi por regional: e se tivesse estoque? (simulação)</div><div class="panel-note" id="oj-sim-note"></div></div>
+      <div class="cd-pivot-wrap table-scroll"><table class="cd-pivot oj-sim" id="oj-sim"></table></div>
+    </div>
     <div class="panel-title" style="margin:6px 0 10px;">Detalhe do período selecionado</div>
     <div class="panel" style="margin-bottom:14px;">
       <div class="panel-head"><div class="panel-title">Share de marcas no período</div></div>
@@ -4951,7 +4956,7 @@ if(typeof module!=='undefined') module.exports = { buildVivoDashboard };
 "Lojas abastecidas fora do cluster":"Stores supplied outside the cluster","estoque em loja de modelo que a loja não deveria ter":"store stock of a model the store should not carry","Em trânsito fora do cluster":"In transit outside the cluster","ainda dá pra barrar o envio":"the shipment can still be stopped","Lojas afetadas":"Affected stores","Vendendo mesmo fora":"Selling anyway","Lojas fechadas com estoque":"Closed stores with stock","Com destino no mesmo CDL":"With a destination in the same DC","pares com loja do cluster zerada no modelo":"pairs with a cluster store at zero for the model",
 "Peças fora do cluster por modelo":"Out-of-cluster units by model","Estoque em loja + trânsito.":"Store stock + transit.","Peças fora do cluster por regional":"Out-of-cluster units by regional","Estoque em loja + trânsito, aberto por modelo. À direita: lojas afetadas, peças ainda em trânsito, em loja fechada e quantos pares estão vendendo mesmo fora do cluster.":"Store stock + transit, by model. On the right: affected stores, units still in transit, in closed stores and how many pairs sell anyway outside the cluster.",
 "Loja × modelo fora do cluster":"Store × model outside the cluster","Situação: todas":"Status: all","Fora do cluster (N)":"Outside cluster (N)","Loja fechada":"Closed store","Sem marcação no cluster":"Not marked in cluster","Cores":"Colors","Situação":"Status","Ação":"Action","Destino sugerido (mesmo CDL)":"Suggested destination (same DC)","Remanejar":"Reallocate","sem loja zerada no CDL":"no zero-stock store in the DC",
-"JOVI × Concorrentes nas lojas Vivo":"JOVI × Competitors in Vivo stores","Venda de smartphones por loja e fabricante (Apple, Samsung, Motorola, OPPO, Jovi), do comparativo mensal da Vivo (uma aba por mês fechado). Só as lojas do cadastro Jovi. Promotores vêm da base de lojas. Respeita o filtro de regional da barra lateral.":"Smartphone sales by store and brand (Apple, Samsung, Motorola, OPPO, Jovi), from Vivo's monthly comparison (one sheet per closed month). Jovi registered stores only. Promoters come from the stores file. Follows the sidebar regional filter.",
+"JOVI × Concorrentes nas lojas Vivo":"JOVI × Competitors in Vivo stores","Jovi por regional: e se tivesse estoque? (simulação)":"Jovi by branch: what if there were stock? (simulation)","Venda de smartphones por loja e fabricante (Apple, Samsung, Motorola, OPPO, Jovi), do comparativo mensal da Vivo (uma aba por mês fechado). Só as lojas do cadastro Jovi. Promotores vêm da base de lojas. Respeita o filtro de regional da barra lateral.":"Smartphone sales by store and brand (Apple, Samsung, Motorola, OPPO, Jovi), from Vivo's monthly comparison (one sheet per closed month). Jovi registered stores only. Promoters come from the stores file. Follows the sidebar regional filter.",
 "Jovi ÷ OPPO":"Jovi ÷ OPPO","Lojas com Jovi > OPPO":"Stores with Jovi > OPPO","OPPO com promotor, Jovi sem":"OPPO with promoter, Jovi without","Mercado nas lojas":"Store market","Apple, Samsung, Motorola, Oppo, Jovi":"Apple, Samsung, Motorola, Oppo, Jovi","Share das marcas por período":"Brand share by period","Sell-out de aparelhos nas lojas Vivo. * período parcial.":"Device sell-out in Vivo stores. * partial period.",
 "Jovi × OPPO · share no ano":"Jovi × OPPO · share this year","Share de cada marca no total de aparelhos das lojas, período a período.":"Each brand's share of total store devices, period by period.","Linha de baixo: Jovi ÷ OPPO em unidades (Jovi × OPPO).":"Bottom line: Jovi ÷ OPPO in units (Jovi × OPPO).","Share da Jovi por regional ao longo do ano":"Jovi share by regional over the year","Δ no ano":"Δ this year","Brasil":"Brazil","Detalhe do período selecionado":"Selected period detail","Share de marcas no período":"Brand share in the period","Jovi × OPPO por regional":"Jovi × OPPO by regional",
 "Unidades no período selecionado; o percentual abaixo da regional é o share de cada marca no total de aparelhos das lojas.":"Units in the selected period; the percentage under each regional is each brand's share of total store devices.","Efeito do promotor":"Promoter effect","Venda média por loja no período selecionado, cruzando promotor Jovi com promotor OPPO (lojas abertas do cadastro). Share = participação da marca no total de aparelhos daquele grupo de lojas.":"Average sales per store in the selected period, crossing Jovi promoter with OPPO promoter (open registered stores). Share = brand's share of devices in that group of stores.",
@@ -8296,6 +8301,7 @@ if(typeof module!=='undefined') module.exports = { buildVivoDashboard };
     const storeBy = {}; DATA.stores.forEach(s=>storeBy[s.code]=s);
     ojRenderTrend(P, storeBy);
     { const tb = document.getElementById('oj-trend'); if(tb) tb.insertAdjacentHTML('beforeend', ojPerfTables(P, storeBy)); }
+    try{ renderOjSim(); }catch(e){ console.error(e); }
     const firstIdx = 0;
     const firstBy = {}; P[firstIdx].rows.forEach(r=>{ firstBy[r.name]=r; });
     const rowsAll = SH.rows.map(r=>({...r, s: r.key ? storeBy[r.key] : null}))
@@ -8391,6 +8397,41 @@ if(typeof module!=='undefined') module.exports = { buildVivoDashboard };
     else if(k==='m'){ const all = window.__ojPerfAll||[]; const cur = new Set(ojPerfSel||all); cur.has(v) ? cur.delete(v) : cur.add(v); if(!cur.size) cur.add(v); ojPerfSel = all.filter(x=>cur.has(x)); if(ojPerfSel.length===all.length) ojPerfSel=null; }
     const y = window.scrollY; renderOppoJovi(); window.scrollTo(0,y);
   }catch(e){ console.error(e); } };
+  // simulação (igual ao painel TIM): distribuição da venda Jovi por regional no último mês fechado
+  // se os modelos zerados nas lojas tivessem estoque
+  function renderOjSim(){
+    const tb = document.getElementById('oj-sim'), note = document.getElementById('oj-sim-note'); if(!tb || !DATA) return;
+    const EN = bvEN();
+    const pm = (DATA.meta.prev_month_label||'').split('/'); if(pm.length!==2) return; const ym = pm[1]+'-'+pm[0];
+    const H = (typeof STOCK_HIST!=='undefined' && STOCK_HIST) ? STOCK_HIST.filter(x=>x.d.startsWith(ym)) : [], N = H.length;
+    if(N<4){ tb.innerHTML=''; if(note) note.textContent = EN ? 'Too few stock snapshots in the closed month to simulate.' : 'Poucas fotos de estoque no mês fechado para simular.'; return; }
+    const REG = ['SP','SE','S','NE','N','MW'], pairs = [];
+    DATA.stores.forEach(st=>{ if(st.fechada) return; const al = new Set(st.allowed_products||[]);
+      (st.products||[]).forEach(x=>{ if(x.is_accessory || PHASE_OUT_PRODUCTS.has(x.product) || !al.has(x.product)) return;
+        let z = 0; H.forEach(h=>{ const a = ((h.s||{})[st.code]||{})[x.product]; if(!(a && (a[0]||0)>0)) z++; });
+        pairs.push({ r:st.regional, p:x.product, sv:x.sales_month_prev_full||0, fz:z/N }); }); });
+    const bm = {}; pairs.forEach(q=>{ if(1-q.fz>=0.5){ const k=q.r+'|'+q.p; (bm[k]=bm[k]||[]).push(q.sv/(1-q.fz)); } });
+    const bmean = k=>{ const v=bm[k]; return v&&v.length ? v.reduce((a,b)=>a+b,0)/v.length : 0; };
+    const A={}, L={}, ZP={}, TP={}, RV={}; REG.forEach(r=>{ A[r]=0; L[r]=0; ZP[r]=0; TP[r]=0; RV[r]=0; });
+    try{ const so=RAW_VIVO.sellout, h=so.header, iD=h.indexOf('Date'), iB=h.indexOf('Branch'), iC=h.indexOf('Canal Type'), iM=h.indexOf('Model'), iQ=h.indexOf('Sellout (including resellers)');
+      so.rows.forEach(r=>{ if((r[iC]==='Own Store'||r[iC]==='Retail Store') && !/BUDS|PHOTO|FOTOGRAF|KIT/i.test(String(r[iM])) && String(r[iD]).slice(0,7)===ym && (r[iB] in RV)) RV[r[iB]] += (+r[iQ]||0); }); }catch(e){}
+    pairs.forEach(q=>{ if(!(q.r in A)) return; TP[q.r]++; if(q.fz>0){ ZP[q.r]+=q.fz; const rate = (q.sv>0 && 1-q.fz>=0.25) ? q.sv/(1-q.fz) : bmean(q.r+'|'+q.p); L[q.r] += q.fz*rate; } });
+    REG.forEach(r=>{ A[r]=RV[r]; });
+    const T = REG.reduce((a,r)=>a+A[r],0), TPt = REG.reduce((a,r)=>a+A[r]+L[r],0); if(!T){ tb.innerHTML=''; return; }
+    const rows = REG.map(r=>({ r, a:A[r], l:L[r], pot:A[r]+L[r], z:TP[r]?ZP[r]/TP[r]*100:0, sr:A[r]/T*100, sp:(A[r]+L[r])/TPt*100 })).sort((a,b)=>(b.sp-b.sr)-(a.sp-a.sr));
+    const f1 = v=>{ const t=(Math.round(v*10)/10).toFixed(1); return EN ? t : t.replace('.',','); }, fi = v=>Math.round(v).toLocaleString(EN?'en-US':'pt-BR');
+    const dcol = d=>d>1?'#1A9463':d<-0.5?'#B3261E':'#6b7280';
+    const H8 = EN ? ['Branch','Actual sales','% of month out of stock','Lost sales (est.)','Potential','Gain','Actual share','Share with stock','Δ p.p.']
+                  : ['Regional','Venda real','% do mês zerado','Venda perdida (est.)','Potencial','Ganho','Share real','Share com estoque','Δ p.p.'];
+    tb.innerHTML = '<thead><tr>'+H8.map((h,i)=>`<th class="${i?'num':''}">${h}</th>`).join('')+'</tr></thead><tbody>'
+      + rows.map(x=>{ const d=x.sp-x.sr; return `<tr><td><b>${x.r}</b></td><td class="num">${fi(x.a)}</td><td class="num">${f1(x.z)}%</td><td class="num">${fi(x.l)}</td><td class="num">${fi(x.pot)}</td><td class="num">+${f1(x.a?x.l/x.a*100:0)}%</td><td class="num">${f1(x.sr)}%</td><td class="num"><b>${f1(x.sp)}%</b></td><td class="num" style="color:${dcol(d)};font-weight:800">${d>0?'+':''}${f1(d)}</td></tr>`; }).join('')
+      + `<tr class="oj-sim-tot"><td><b>Total</b></td><td class="num"><b>${fi(T)}</b></td><td></td><td class="num"><b>${fi(TPt-T)}</b></td><td class="num"><b>${fi(TPt)}</b></td><td class="num"><b>+${f1((TPt-T)/T*100)}%</b></td><td class="num">100%</td><td class="num">100%</td><td></td></tr></tbody>`;
+    const ML = EN ? DATA.meta.prev_month_label : DATA.meta.prev_month_label;
+    if(note) note.innerHTML = EN
+      ? `Closed month ${ML}, devices from own stores + resellers (EA). Lost sales are estimated only in own stores, for the models in each store's cluster (resellers have no monitored stock); actual sales include all devices sold in stores + resellers (online/DC excluded). Estimate: for each store and model, days out of stock (${N} stock snapshots in the month) × the model's sales pace when it had stock; with no history, uses the branch average. Does not consider migration to another model. "Share" here = each branch's slice of Jovi's own sales.`
+      : `Mês fechado ${ML}, aparelhos de loja própria + revenda (EA). A venda perdida é estimada só nas lojas próprias, nos modelos do cluster de cada loja (a revenda não tem estoque monitorado); a venda real inclui todos os aparelhos vendidos em loja + revenda (sem online/CD). Estimativa: para cada loja e modelo, dias zerados (${N} fotos de estoque no mês) × ritmo de venda do modelo quando tinha estoque; sem histórico, usa a média da regional. Não considera migração para outro modelo. "Share" aqui = fatia de cada regional na venda da própria Jovi.`;
+  }
+
   function ojPerfTables(Pall, storeBy){
     const EN = (document.documentElement.getAttribute('lang')||'').startsWith('en'), L = (pt,en)=> EN ? en : pt;
     const REG = ['SP','SE','S','NE','N','MW'];
