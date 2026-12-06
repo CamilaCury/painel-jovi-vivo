@@ -4933,7 +4933,7 @@ if(typeof module!=='undefined') module.exports = { buildVivoDashboard };
   }
 
   const I18N_MAP = {
-"Jovi × Vivo":"Jovi × Vivo","Painel de Performance":"Performance Dashboard","Regional":"Regional","Todas as regionais":"All regionals","Modelo":"Model","Todos os modelos":"All models","Lançamento":"Launch",
+"Jovi × Vivo":"Jovi × Vivo","Painel de Performance":"Performance Dashboard","Regional":"Regional","Todas as regionais":"All regionals","Modelo":"Model","Todos os modelos":"All models","Lançamento":"Launch","Modelo em lançamento — acompanhe na aba Planejamento → Lançamento":"Launch model — track it in Planning → Launch",
 "Atualizar dados":"Update data","Lojas":"Stores","sortimento/promotor":"assortment/promoter","Carregar":"Load","Estoque":"Stock","Sell-out":"Sell-out","diário":"daily","comparativo mensal":"monthly comparison",
 "Bases Vivo":"Vivo files","DoS, ruptura e produtividade por loja, modelo e CD. DoS é dias de estoque, contado a partir da última venda registrada na base.":"DoS, stock-out and productivity by store, model and DC. DoS is days of stock, counted from the last sale recorded in the file.",
 "Tendência mensal · todos os aparelhos":"Monthly trend · all devices","Revendas (EA) · venda (aparelhos + acessórios)":"Resellers (EA) · sales (devices + accessories)","Estoque (ontem)":"Stock (yesterday)","Estoque (base)":"Stock (base)","Venda (até)":"Sales (through)","Atualizado":"Updated",
@@ -8528,7 +8528,7 @@ if(typeof module!=='undefined') module.exports = { buildVivoDashboard };
       return `<div class="oj-perf"><div class="oj-perf-t">${titulo}</div>
         <div class="table-scroll" style="max-height:none;"><table class="oj-perf-tb"><thead>
           <tr><th colspan="${n+3}" class="oj-perf-band" style="background:${cor};">${faixa}</th></tr>
-          <tr style="--ojh:${hdr}"><th>BRANCH</th>${P.map(p=>`<th title="${p.label}">${VOL?'VOLUME':'SHARE'}<small>${nome(p)}${p.parcial?'*':''}</small></th>`).join('')}<th>MxM</th><th>${L('MÉDIA 3 M','3-MONTH AVG')}</th></tr></thead><tbody>
+          <tr style="--ojh:${hdr}"><th>BRANCH</th>${P.map(p=>`<th title="${(window.I18N && window.I18N.lang==='en') ? (window.I18N.tr(p.label)||p.label) : p.label}">${VOL?'VOLUME':'SHARE'}<small>${nome(p)}${p.parcial?'*':''}</small></th>`).join('')}<th>MxM</th><th>${L('MÉDIA 3 M','3-MONTH AVG')}</th></tr></thead><tbody>
           ${Rw.map(r=>linha(r.g, r.v)).join('')}${VOL?linha('Total', totU, true):''}
         </tbody></table></div></div>`; };
     const sel = new Set(P.map(p=>p.label));
@@ -8590,7 +8590,7 @@ if(typeof module!=='undefined') module.exports = { buildVivoDashboard };
         </div>
       </div>
       <div class="panel" style="margin-top:14px;"><div class="panel-head"><div class="panel-title">Share da Jovi por regional ao longo do ano</div></div>
-        <div class="cd-pivot-wrap"><table class="cd-pivot"><thead><tr><th>Regional</th>${P.map(p=>`<th class="num" title="${p.label}">${p.short}${p.parcial?'*':''}</th>`).join('')}<th class="num">Δ no ano</th></tr></thead><tbody>
+        <div class="cd-pivot-wrap"><table class="cd-pivot"><thead><tr><th>Regional</th>${P.map(p=>`<th class="num" title="${(window.I18N && window.I18N.lang==='en') ? (window.I18N.tr(p.label)||p.label) : p.label}">${p.short}${p.parcial?'*':''}</th>`).join('')}<th class="num">Δ no ano</th></tr></thead><tbody>
           ${regShare.map(r=>{ const a=r.v.find(v=>v!==null), b=[...r.v].reverse().find(v=>v!==null); const dd=(a!=null&&b!=null)?b-a:null;
             return `<tr><td><b>${r.g}</b></td>${r.v.map(v=>`<td class="num" style="${heat(v)}">${v===null?'—':f1(v)+'%'}</td>`).join('')}<td class="num" style="font-weight:800; color:${dd>=0?'var(--green-600)':'var(--red-600)'};">${dd===null?'—':(dd>=0?'+':'')+f1(dd)+' p.p.'}</td></tr>`; }).join('')}
           <tr class="row-total-fixed" style="font-weight:800;"><td>Brasil</td>${sJ.map(v=>`<td class="num">${f1(v)}%</td>`).join('')}<td class="num">${(sJ[sJ.length-1]-sJ[0]>=0?'+':'')+f1(sJ[sJ.length-1]-sJ[0])} p.p.</td></tr>
