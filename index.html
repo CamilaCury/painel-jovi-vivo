@@ -9,6 +9,7 @@ table.oj-sim{width:100%;} table.oj-sim td, table.oj-sim th{font-size:12px;} tabl
   .rv-br-b{overflow-x:auto;} .rv-br-b table.rv-tb{width:100%;} .rv-br-b table.rv-tb th, .rv-br-b table.rv-tb td{white-space:normal;} .rv-br-b table.rv-tb td:nth-child(2){min-width:200px;} .rv-br-b table.rv-tb td:nth-child(3), .rv-br-b table.rv-tb td:last-child{white-space:nowrap;}
   .view:not(#view-branchview) table td{font-size:12px !important;}
   .view:not(#view-branchview) table thead th{font-size:10.5px !important;}
+  .regional-pill .po-badge.lc-badge{background:#1A9463;}
 </style></head><body>
 <title>Painel Jovi × Vivo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2971,6 +2972,7 @@ const ACCESSORY_PRODUCTS = new Set(['FONE TWS JOVI BUDS AIR 3','FONE TWS JOVI BU
 // modelos em phase out: operadora não compra mais reposição — nunca sugerir abastecimento pra eles
 // (vende só o que já tem em estoque/trânsito até zerar de vez).
 const PHASE_OUT_PRODUCTS = new Set(); // Vivo: nenhum modelo em phase out por enquanto
+const LAUNCH_PRODUCTS = new Set(['JOVI Y600 PRO 5G 256GB']); // selo "Lançamento" na barra de modelos
 const PRODUCT_COLS_START = 12; // index of first product Y/N column in Lojas header (0-based) — +1 pela coluna "LOJAS CORE"
 // lojas Core/Foco informadas pelo usuário (lista de referência do cadastro) — usada como
 // reforço/fallback pra marcar "core", já que a coluna "LOJAS CORE" nem sempre vem na planilha
@@ -4300,7 +4302,7 @@ if(typeof module!=='undefined') module.exports = { buildVivoDashboard };
       const isPO = p.code && PHASE_OUT_PRODUCTS.has(p.code);
       return `<button class="regional-pill ${modelFilter===p.code?'active':''}" data-code="${p.code||''}">
         <span class="pill-top"><span class="pill-label">${p.label}</span>${p.code?`<span class="count">${counts[p.code]}</span>`:''}</span>
-        ${isPO?'<span class="po-badge" title="Vivo não compra mais reposição deste modelo — vende até zerar o estoque atual">Phase out</span>':''}
+        ${isPO?'<span class="po-badge" title="Vivo não compra mais reposição deste modelo — vende até zerar o estoque atual">Phase out</span>':''}${p.code && LAUNCH_PRODUCTS.has(p.code)?'<span class="po-badge lc-badge" title="Modelo em lançamento — acompanhe na aba Planejamento → Lançamento">Lançamento</span>':''}
       </button>`;
     }).join('');
     Array.from(el.children).forEach(btn=>{
@@ -4931,7 +4933,7 @@ if(typeof module!=='undefined') module.exports = { buildVivoDashboard };
   }
 
   const I18N_MAP = {
-"Jovi × Vivo":"Jovi × Vivo","Painel de Performance":"Performance Dashboard","Regional":"Regional","Todas as regionais":"All regionals","Modelo":"Model","Todos os modelos":"All models",
+"Jovi × Vivo":"Jovi × Vivo","Painel de Performance":"Performance Dashboard","Regional":"Regional","Todas as regionais":"All regionals","Modelo":"Model","Todos os modelos":"All models","Lançamento":"Launch",
 "Atualizar dados":"Update data","Lojas":"Stores","sortimento/promotor":"assortment/promoter","Carregar":"Load","Estoque":"Stock","Sell-out":"Sell-out","diário":"daily","comparativo mensal":"monthly comparison",
 "Bases Vivo":"Vivo files","DoS, ruptura e produtividade por loja, modelo e CD. DoS é dias de estoque, contado a partir da última venda registrada na base.":"DoS, stock-out and productivity by store, model and DC. DoS is days of stock, counted from the last sale recorded in the file.",
 "Tendência mensal · todos os aparelhos":"Monthly trend · all devices","Revendas (EA) · venda (aparelhos + acessórios)":"Resellers (EA) · sales (devices + accessories)","Estoque (ontem)":"Stock (yesterday)","Estoque (base)":"Stock (base)","Venda (até)":"Sales (through)","Atualizado":"Updated",
