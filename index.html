@@ -2,6 +2,13 @@
 .jsl-dia input{border:0;background:transparent;font:inherit;color:inherit;padding:0;width:118px;cursor:pointer;}
 .jsl-dia.on input{color:#fff;color-scheme:dark;}
 table.oj-sim{width:100%;} table.oj-sim td, table.oj-sim th{font-size:12px;} table.oj-sim tr.oj-sim-tot td{border-top:2px solid var(--ink-300,#c9c9d6); background:var(--bg-soft,#f6f4fb);}
+
+  /* padrão único de tamanho de texto em todas as abas (pedido 06/12) */
+  .view .panel-title{font-size:14.5px !important; font-weight:600 !important;}
+  .view .panel-note{font-size:12px;}
+  .rv-br-b{overflow-x:auto;} .rv-br-b table.rv-tb{width:100%;} .rv-br-b table.rv-tb th, .rv-br-b table.rv-tb td{white-space:normal;} .rv-br-b table.rv-tb td:nth-child(2){min-width:200px;} .rv-br-b table.rv-tb td:nth-child(3), .rv-br-b table.rv-tb td:last-child{white-space:nowrap;}
+  .view:not(#view-branchview) table td{font-size:12px !important;}
+  .view:not(#view-branchview) table thead th{font-size:10.5px !important;}
 </style></head><body>
 <title>Painel Jovi × Vivo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -144,7 +151,7 @@ table.oj-sim{width:100%;} table.oj-sim td, table.oj-sim th{font-size:12px;} tabl
   .vt-bc i{display:block; width:100%; max-width:38px; background:#D8C2EA; border-radius:5px 5px 0 0;} .vt-bc:hover i{background:#A86BCB;} .vt-bc.on i{background:#660099;}
   .vt-bc b{font-size:11px; font-weight:800; color:var(--ink-900);} .vt-bc span{font-size:10px; color:var(--ink-500); white-space:nowrap;}
   .tg-btn:hover{border-color:#660099; color:#660099;}
-  .tab-btn, .tg-btn{text-transform:capitalize;}
+  .tab-btn, .tg-btn{text-transform:none;} .tab-btn::first-letter, .tg-btn::first-letter{text-transform:uppercase;}
   .tg-btn{background:#F4ECFA; border-color:#E4D2F0; color:#4B0073;} .tg-btn:not(.on):hover{background:#EBDDF6;}
   .tabwrap .tabs{background:#F4ECFA !important; border-color:#E4D2F0 !important;} .tabwrap .tabs .tab-btn{color:#4B0073;} .tabwrap .tabs .tab-btn:hover{background:#EBDDF6 !important;} .tabwrap .tabs .tab-btn.active{background:#fff !important; color:#660099 !important;} .tab-btn.tab-help, .tg-btn[data-g^="ⓘ"]{text-transform:none;}
   .tg-btn.on{background:#660099; border-color:#660099; color:#fff;}
@@ -2917,6 +2924,18 @@ function daysInMonth(y,m){ return new Date(Date.UTC(y,m+1,0)).getUTCDate(); }
 
 // Vivo: um único mapa de produto pras 3 bases (descrição do SKU no estoque, "Model" no sell-out
 // e nome da coluna Y/N na base de lojas)
+// nome de loja num padrão só (a base mistura MAIÚSCULAS e minúsculas): "Loja Shopping Morumbi SP"
+function prettyStoreName(raw){
+  const UF = new Set(['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO','CD','CDL','EA','BH','ABC']);
+  const ROM = /^(I|II|III|IV|V|VI|VII|VIII|IX|X)$/i, SMALL = new Set(['de','da','do','das','dos','e','d']);
+  const t = String(raw||'').trim().replace(/\s+/g,' '); if(!t) return t;
+  return t.split(' ').map((w,i)=>{ const u = w.toUpperCase(), l = w.toLowerCase();
+    if(UF.has(u.replace(/[^A-Z]/g,'')) && u.replace(/[^A-Z]/g,'').length===u.length) return u;
+    if(ROM.test(w)) return u;
+    if(i>0 && SMALL.has(l)) return l;
+    if(/^\d/.test(w)) return u;
+    return l.replace(/(^|[-\/(.'])([a-zà-ú])/g,(m,a,b)=>a+b.toUpperCase()); }).join(' ');
+}
 function vivoProduct(raw){
   const n = normName(raw);
   if(!n) return null;
@@ -3007,7 +3026,7 @@ function buildVivoDashboard(rawLojas, rawSellout, rawEstoque, rawShare){
     master[key] = {
       cdl: cdlKey(gv(r,'CDL VIVO','CDL')), tim_branch: gv(r,'VIVO BRANCH'), state: gv(r,'STATE'),
       regional: normRegional(gv(r,'JOVI BRANCH')) || regFromState(gv(r,'STATE')),
-      name: r['STORES'], cluster: gv(r,'CLUSTER') ? String(gv(r,'CLUSTER')).trim() : null, lead_time: gv(r,'DC-TO-STORE LEAD TIME') ? Math.round(Number(gv(r,'DC-TO-STORE LEAD TIME'))*10)/10 : null,
+      name: prettyStoreName(r['STORES']), cluster: gv(r,'CLUSTER') ? String(gv(r,'CLUSTER')).trim() : null, lead_time: gv(r,'DC-TO-STORE LEAD TIME') ? Math.round(Number(gv(r,'DC-TO-STORE LEAD TIME'))*10)/10 : null,
       core: String(r['LOJAS CORE']||'').trim().toUpperCase()==='X' || CORE_STORE_CODES.has(cod),
       promotor: prom ? String(prom).trim().toUpperCase() : null, embaixador: false,
       promotor_oppo: String(gv(r,'PROMOTOR OPPO')||'').trim().toUpperCase() || false,
@@ -8475,12 +8494,12 @@ if(typeof module!=='undefined') module.exports = { buildVivoDashboard };
           : L('Quanto cada regional representa do total vendido nas lojas Vivo do cadastro, mês a mês. Primeiro o mercado Vivo (todas as marcas); depois cada marca sozinha (quanto de cada marca saiu em cada regional). MxM = último mês escolhido menos o anterior (p.p.); Média 3 M = média dos três últimos meses escolhidos.','How much each regional represents of the total sold in the registered Vivo stores, month by month. First the Vivo market (all brands), then each brand on its own. MxM = last selected month minus the previous one (p.p.); 3-month avg = average of the last three selected months.')}
           ${L('Cor por tabela: verde = maior, vermelho = menor. Clique nos meses para escolher quais entram. Não segue o filtro de regional.','Colors per table: green = highest, red = lowest. Click the months to choose which ones count. Does not follow the regional filter.')}</div></div></div>
       ${ctrl}
-      ${tabela('Performance comparison within Vivo','VIVO','#660099',null,'#EFE3F7')}
-      ${tabela('JOVI performance comparison within Vivo','JOVI','#1E46E6','JOVI','#DCE4FB')}
-      ${tabela('OPPO comparative analysis within Vivo','OPPO','#00B050','OPPO','#C6EFCE')}
-      ${tabela('SAMSUNG comparative analysis within Vivo','SAMSUNG','#1428A0','SAMSUNG','#D9DEF2')}
-      ${tabela('APPLE comparative analysis within Vivo','APPLE','#3A3A3C','APPLE','#E5E5E7')}
-      ${tabela('MOTOROLA comparative analysis within Vivo','MOTOROLA','#5C2D91','MOTOROLA','#E6DDF2')}</div>`;
+      ${tabela((bvEN()?'Performance comparison within Vivo':'Mercado Vivo (todas as marcas) · peso de cada regional'),'VIVO','#660099',null,'#EFE3F7')}
+      ${tabela((bvEN()?'JOVI performance comparison within Vivo':'JOVI · peso de cada regional na venda da marca'),'JOVI','#1E46E6','JOVI','#DCE4FB')}
+      ${tabela((bvEN()?'OPPO comparative analysis within Vivo':'OPPO · peso de cada regional na venda da marca'),'OPPO','#00B050','OPPO','#C6EFCE')}
+      ${tabela((bvEN()?'SAMSUNG comparative analysis within Vivo':'SAMSUNG · peso de cada regional na venda da marca'),'SAMSUNG','#1428A0','SAMSUNG','#D9DEF2')}
+      ${tabela((bvEN()?'APPLE comparative analysis within Vivo':'APPLE · peso de cada regional na venda da marca'),'APPLE','#3A3A3C','APPLE','#E5E5E7')}
+      ${tabela((bvEN()?'MOTOROLA comparative analysis within Vivo':'MOTOROLA · peso de cada regional na venda da marca'),'MOTOROLA','#5C2D91','MOTOROLA','#E6DDF2')}</div>`;
   }
   function ojRenderTrend(P, storeBy){
     const host = document.getElementById('oj-trend'); if(!host) return;
@@ -10203,7 +10222,7 @@ if(typeof module!=='undefined') module.exports = { buildVivoDashboard };
     const REF = DATA.meta.reference_date;
     const add = (iso,n)=>{ const d = new Date(iso+'T00:00:00Z'); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); };
     const dBetween = (a,b)=>Math.round((new Date(b+'T00:00:00Z')-new Date(a+'T00:00:00Z'))/864e5);
-    const base = add(DATA.meta.stock_date || REF, 1); // data do arquivo de estoque
+    const base = DATA.meta.stock_date || add(REF, 1); // data do arquivo de estoque (a foto já leva a data de envio)
     const normal = Math.max(0, Math.min(st.dias, dBetween(base, st.black)));
     const diaseq = normal + Math.max(0, st.dias-normal)*(1+st.cresc/100);
     const mods = st.mods.filter(p=>DATA.products.some(x=>x.product===p));
