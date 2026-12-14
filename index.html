@@ -1845,7 +1845,7 @@
   .rv-act{border:1px solid #E5E7EB; border-radius:12px; padding:12px 16px; font-size:12.5px; line-height:1.55;} .rv-act ol{margin:0; padding-left:20px;} .rv-act li{margin:4px 0;}
   .rv-notes{margin-top:10px; border:1px dashed #E2CCEF; border-radius:10px; padding:10px 12px; min-height:54px; font-size:12.5px; line-height:1.55; outline:none; white-space:pre-wrap;} .rv-notes:empty::before{content:attr(data-ph); color:#9CA3AF;} .rv-notes:focus{border-color:#4E0078; background:#FFFBFA;}
   .rv-how{font-size:11px; color:#6B7280; line-height:1.6; border-top:1px solid #E5E7EB; margin-top:18px; padding-top:10px;}
-  .rv-pdf{position:fixed; left:-12000px; top:0; width:1400px; background:#fff;} .rv-pdf .rv-page{border:none; padding:0 4px;} .rv-pdf .rv-kpis{grid-template-columns:repeat(6,1fr) !important;} .rv-pdf .rv-two{grid-template-columns:1fr 1fr !important;} .rv-pdf .rv-notes:empty{display:none;} .rv-pdf .rv-notes{border:none; padding:4px 0 0;} .rv-pdf .rv-pb{page-break-before:always;}
+  .rv-pdf-host{position:fixed; left:-12000px; top:0;} .rv-pdf{width:1400px; background:#fff;} .rv-pdf .rv-page{border:none; padding:0 4px;} .rv-pdf .rv-kpis{grid-template-columns:repeat(6,1fr) !important;} .rv-pdf .rv-two{grid-template-columns:1fr 1fr !important;} .rv-pdf .rv-notes:empty{display:none;} .rv-pdf .rv-notes{border:none; padding:4px 0 0;} .rv-pdf .rv-pb{page-break-before:always;}
   @media (max-width:1100px){ .rv-kpis{grid-template-columns:repeat(3,1fr);} .rv-two{grid-template-columns:1fr;} .rv-msg{grid-template-columns:1fr;} }
   @media print{ body.rv-printing .rail, body.rv-printing .pageheader, body.rv-printing .tabsrow, body.rv-printing .rv-bar, body.rv-printing footer, body.rv-printing .view:not(#view-relmes), body.rv-printing #rm-host, body.rv-printing .status-line{display:none !important;}
     body.rv-printing .page{margin-left:0 !important; padding:0 !important;} body.rv-printing .rv-page{border:none; padding:0;} body.rv-printing *{-webkit-print-color-adjust:exact; print-color-adjust:exact;} body.rv-printing .rv-notes:empty{display:none;} body.rv-printing .rv-msg, body.rv-printing .rv-kpis, body.rv-printing .rv-sum, body.rv-printing table.rv-tb tr{break-inside:avoid;} body.rv-printing .rv-pb{break-before:page;} }
@@ -5528,20 +5528,20 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
   async function rvDownloadPdf(){
     const btn = document.getElementById('rv-pdf'), old = btn.textContent; btn.disabled = true; btn.textContent = 'Gerando PDF…';
     const say = (t,bad)=>{ const hh = document.getElementById('rv-hint'); if(hh){ hh.textContent = t; hh.className = 'rv-hint'+(bad?' warn':''); } };
-    const nome = `Relatorio_Jovi_Claro_${rvSt.reg||'Brasil'}_${rvSt.per==='sem'?'semana':'mes'}_${rvSt.dia||DATA.meta.reference_date}.pdf`;
-    let box = null;
+    const nome = `Relatorio_Jovi_Vivo_${rvSt.reg||'Brasil'}_${rvSt.per==='sem'?'semana':'mes'}_${rvSt.dia||DATA.meta.reference_date}.pdf`;
+    let box = null, host = null;
     try{ await rvLoadLib();
       box = document.createElement('div'); box.className = 'rv-pdf';
       const cl = document.getElementById('rv-page').cloneNode(true); cl.removeAttribute('id'); cl.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id')); cl.querySelectorAll('[contenteditable]').forEach(x=>x.removeAttribute('contenteditable')); cl.querySelectorAll('.rv-br-b').forEach(x=>x.style.display='');
-      box.appendChild(cl); document.body.appendChild(box);
-      const blob = await window.html2pdf().set({ margin:[7,7,7,7], filename:nome, image:{type:'jpeg', quality:0.95}, html2canvas:{scale:2, useCORS:true, backgroundColor:'#ffffff', windowWidth:1440, scrollX:0, scrollY:0},
+      box.appendChild(cl); host = document.createElement('div'); host.className = 'rv-pdf-host'; host.appendChild(box); document.body.appendChild(host);
+      const blob = await window.html2pdf().set({ margin:[7,7,7,7], filename:nome, image:{type:'jpeg', quality:0.95}, html2canvas:{scale:2, useCORS:true, backgroundColor:'#ffffff', width:Math.max(1400, box.scrollWidth), windowWidth:Math.max(1440, box.scrollWidth+40), scrollX:0, scrollY:0},
         jsPDF:{unit:'mm', format:'a4', orientation:'landscape'}, pagebreak:{mode:['css'], avoid:['.rv-kpis','.rv-msg','.rv-sum','tr','.rv-act']} }).from(box).outputPdf('blob');
       let saved = false, dl = null;
       try{ if(window.claude && typeof window.claude.use==='function') dl = await window.claude.use('downloads'); }catch(e){}
       if(dl){ try{ await dl.save({filename:nome, data:blob}); saved = true; say('✓ PDF salvo.'); }catch(e){ if(e && e.code==='declined'){ saved = true; say('Download cancelado.'); } } }
       if(!saved){ const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u), 60000); say('✓ PDF gerado — confira seus downloads.'); }
     }catch(e){ console.error(e); say('Não deu para gerar o PDF por aqui — abrindo a impressão: escolha "Salvar como PDF".', true); rvPrintNow(); }
-    finally{ if(box) box.remove(); btn.disabled = false; btn.textContent = old; }
+    finally{ if(host) host.remove(); else if(box) box.remove(); btn.disabled = false; btn.textContent = old; }
   }
   function renderRelClaro(){
     const page = document.getElementById('rv-page'); if(!page) return;
