@@ -12149,7 +12149,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
     const isDev = o=>o.mod!=='BUDS';
     const sumQ = a=>a.reduce((t,o)=>t+o.q,0);
     const TR = L.filter(o=>o.st!=='E' && o.st!=='P'), EN = L.filter(o=>o.st==='E'), PE = L.filter(o=>o.st==='P');
-    const CURM = HOJE.slice(0,7); if(!agSt._init){ agSt._init = true; if(!agSt.mes && !agSt.dia) agSt.mes = CURM; }
+    const CURM = HOJE.slice(0,7); if(!agSt._init){ agSt._init = true; agSt.mes = ''; agSt._all = true; }
     const PER = agSt.mes || (agSt._all ? '' : CURM), MNp = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'], perLab = PER ? `${MNp[+PER.slice(5,7)-1]}/${PER.slice(2,4)}` : HOJE.slice(0,4);
     const inPer = d=> !!d && (PER ? d.slice(0,7)===PER : d.slice(0,4)===HOJE.slice(0,4));
     const ENp = EN.filter(o=>inPer(o.ent)), TRp = TR.filter(o=>inPer(o.ag)), PDp = ENp.concat(TRp);
@@ -12196,7 +12196,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
           <td class="sep">${r.lt==null?'—':f1a(r.lt)+' d'}</td><td>${r.ne?`${r.re} <span class="rq-m">de ${r.ne}</span>`:'—'}</td></tr>`).join('')}
           <tr class="rm-tot"><td class="l"><b>Total ${yr}</b></td><td></td><td><b>${fmtInt(TOT.e)}</b>${TOT.b?`<small class="rq-s" style="display:block;">+${fmtInt(TOT.b)} Buds</small>`:''}</td><td><b>${fmtInt(TOT.t)}</b></td><td><b>${TOT.nf}</b></td><td><b>${new Set(L.map(o=>o.po)).size}</b></td>
           ${MODS2.map((m,i)=>`<td class="${i===0?'sep':''}"><b>${fmtInt(MM.reduce((a,r)=>a+(r.byM[m]||0),0))}</b></td>`).join('')}<td class="sep"><b>${lt==null?'—':f1a(lt)+' d'}</b></td><td><b>${TOT.re}</b> <span class="rq-m">de ${TOT.ne}</span></td></tr></tbody></table></div>`);
-      document.querySelectorAll('#ag-cal2 .ag-mt tr[data-m]').forEach(tr=>tr.onclick = ()=>{ agSt.mes = agSt.mes===tr.dataset.m ? (tr.dataset.m===HOJE.slice(0,7) ? '' : HOJE.slice(0,7)) : tr.dataset.m; agSt._all = !agSt.mes; if(agSt.mes){ agSt.dia = ''; agSt.st = ''; } agSt.n = 150; renderAgenda(); document.getElementById('ag-f').scrollIntoView({behavior:'smooth', block:'start'}); }); }
+      document.querySelectorAll('#ag-cal2 .ag-mt tr[data-m]').forEach(tr=>tr.onclick = ()=>{ agSt.mes = agSt.mes===tr.dataset.m ? '' : tr.dataset.m; agSt._all = !agSt.mes; if(agSt.mes){ agSt.dia = ''; agSt.st = ''; } agSt.n = 150; renderAgenda(); document.getElementById('ag-f').scrollIntoView({behavior:'smooth', block:'start'}); }); }
     { const RG = ['SP','SE','S','NE','N','MW'].map(g=>{ const e = ENp.filter(o=>o.rg===g), t = TRp.filter(o=>o.rg===g), l2 = e.filter(o=>o.lt!=null).map(o=>o.lt);
         const byM = {}; e.concat(t).filter(isDev).forEach(o=>byM[o.mod]=(byM[o.mod]||0)+o.q);
         return {g, e:sumQ(e.filter(isDev)), b:sumQ(e.filter(o=>!isDev(o))), t:sumQ(t.filter(isDev)), nf:nNF(e.concat(t)), dst:new Set(e.concat(t).map(o=>o.dst)).size, lt:l2.length?l2.reduce((a,b)=>a+b,0)/l2.length:null, mn:l2.length?Math.min(...l2):null, mx:l2.length?Math.max(...l2):null, re:e.filter(o=>o.re).length, ne:e.length, byM}; }).filter(r=>r.e||r.t);
@@ -12220,8 +12220,8 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
       <select id="ag-ds" class="aa-sel"><option value="">Todos os destinos</option>${[...new Set(L.map(o=>o.dst))].sort().map(d=>`<option ${agSt.dst===d?'selected':''}>${d}</option>`).join('')}</select>
       <select id="ag-tp" class="aa-sel"><option value="">Todas as transportadoras</option>${[...new Set(L.map(o=>o.tr.toUpperCase()))].filter(Boolean).sort().map(d=>`<option ${agSt.trp===d?'selected':''}>${d}</option>`).join('')}</select>
       <input id="ag-q" class="aa-sel" placeholder="Buscar PO, NF, BPM ou destino" value="${agSt.q.replace(/"/g,'&quot;')}" style="min-width:230px;">
-      ${agSt.dia?`<span class="ag-chip">${agSt.dia==='V'?'Agenda vencida':'Dia '+ddm(agSt.dia)} <button type="button" id="ag-cl">✕</button></span>`:''}${((agSt.mes && agSt.mes!==HOJE.slice(0,7))||agSt._all||agSt.reg||agSt.mod||agSt.dst||agSt.trp||agSt.q)?`<button type="button" class="aa-sel" id="ag-lp" style="cursor:pointer;">Limpar filtros</button>`:''}`;
-    const lp = document.getElementById('ag-lp'); if(lp) lp.onclick = ()=>{ Object.assign(agSt,{st:'', reg:'', mod:'', q:'', dia:'', mes:HOJE.slice(0,7), dst:'', trp:'', n:150, _all:false}); renderAgenda(); };
+      ${agSt.dia?`<span class="ag-chip">${agSt.dia==='V'?'Agenda vencida':'Dia '+ddm(agSt.dia)} <button type="button" id="ag-cl">✕</button></span>`:''}${(agSt.mes||agSt.reg||agSt.mod||agSt.dst||agSt.trp||agSt.q)?`<button type="button" class="aa-sel" id="ag-lp" style="cursor:pointer;">Limpar filtros</button>`:''}`;
+    const lp = document.getElementById('ag-lp'); if(lp) lp.onclick = ()=>{ Object.assign(agSt,{st:'', reg:'', mod:'', q:'', dia:'', mes:'', dst:'', trp:'', n:150, _all:true}); renderAgenda(); };
     document.querySelectorAll('#ag-f [data-s]').forEach(b=>b.onclick = ()=>{ agSt.st = b.dataset.s; agSt.dia = ''; agSt.n = 150; renderAgenda(); });
     document.getElementById('ag-ms').onchange = e=>{ agSt.mes = e.target.value; agSt._all = !agSt.mes; if(agSt.mes) agSt.dia = ''; agSt.n = 150; renderAgenda(); };
     document.getElementById('ag-ds').onchange = e=>{ agSt.dst = e.target.value; agSt.n = 150; renderAgenda(); };
@@ -12229,7 +12229,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
     document.getElementById('ag-rg').onchange = e=>{ agSt.reg = e.target.value; agSt.n = 150; renderAgenda(); };
     document.getElementById('ag-md').onchange = e=>{ agSt.mod = e.target.value; agSt.n = 150; renderAgenda(); };
     const qi = document.getElementById('ag-q'); qi.oninput = ()=>{ agSt.q = qi.value; agSt.n = 150; clearTimeout(qi.__t); qi.__t = setTimeout(()=>{ renderAgenda(); const q2 = document.getElementById('ag-q'); q2.focus(); q2.setSelectionRange(q2.value.length,q2.value.length); }, 250); };
-    const cl = document.getElementById('ag-cl'); if(cl) cl.onclick = ()=>{ agSt.dia = ''; agSt.mes = agSt._all ? '' : HOJE.slice(0,7); agSt.st = ''; renderAgenda(); };
+    const cl = document.getElementById('ag-cl'); if(cl) cl.onclick = ()=>{ agSt.dia = ''; agSt.mes = ''; agSt._all = true; agSt.st = ''; renderAgenda(); };
     const qq = agSt.q.trim().toUpperCase();
     const stOk = o=> agSt.st==='' ? true : agSt.st==='T' ? (o.st!=='E' && o.st!=='P') : o.st===agSt.st; const dOf = o=> o.st==='E' ? o.ent : o.st==='P' ? o.pd : o.ag;
     let F = L.filter(o=> (agSt.mes && !(agSt.st==='P' && o.st==='P')) ? ((dOf(o)||'').slice(0,7)===agSt.mes && stOk(o)) : agSt.dia ? (agSt.dia==='V' ? o.st==='V' : dOf(o)===agSt.dia) : stOk(o))
