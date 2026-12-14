@@ -6413,11 +6413,11 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
     // vendas por canal (sell-out Vivo) por semana e modelo
     const h = RAW_CLARO.sellout.header, ic = h.indexOf('Canal Type'), im = h.indexOf('model_description'), iq = h.indexOf('Sellout (including resellers)');
     const CH = {'Own Store':'Lojas próprias','Retail Store':'EA','ecommerce':'E-commerce'};
-    const MS = {'Y21 5G':'Y21','V70 512GB':'V70','X300FE':'X300 FE','X300Ultra':'X300 Ultra'};
+    const MS = {'Y21 5G':'Y21','V70 512GB':'V70','X300FE':'X300 FE','X300Ultra':'X300 Ultra','Y600 Pro':'Y600 PRO'};
     const WC = {}; // WC[w][canal]
     const WM = {}; // WM[w][modelo] todos os canais
     const MON = {}; // MON[ym][canal]
-    RAW_CLARO.sellout.rows.forEach(r=>{ const d = String(r[0]).slice(0,10); if(d>REF) return; const c = CH[r[ic]]; if(!c) return; const q = r[iq]||0; const w = mon(d);
+    RAW_CLARO.sellout.rows.forEach(r=>{ if(/BUDS|PHOTO|KIT/i.test(r[im]||'')) return; const d = String(r[0]).slice(0,10); if(d>REF) return; const c = CH[r[ic]]; if(!c) return; const q = r[iq]||0; const w = mon(d);
       const o = WC[w]||(WC[w]={}); o[c]=(o[c]||0)+q; const m = MS[r[im]]||'Outros'; const om = WM[w]||(WM[w]={}); om[m]=(om[m]||0)+q;
       const ym = d.slice(0,7); const oy = MON[ym]||(MON[ym]={}); oy[c]=(oy[c]||0)+q; oy.d = Math.max(oy.d||0, +d.slice(8,10)); });
     const wTot = w=>Object.values(WC[w]||{}).reduce((a,b)=>a+b,0);
@@ -6630,7 +6630,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
       const day = +REF.slice(8,10), curM = REF.slice(0,7), dt = new Date(REF+'T00:00:00Z'), dim = new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth()+1, 0)).getUTCDate();
       const mLab = k=>MN[+k.slice(5,7)-1]+'/'+k.slice(2,4);
       const MT = {}, MTs = {}, MMd = {}, MMs = {}, MCd = {}, MCs = {}; // total mês, total até o dia; por modelo; por canal
-      RAW_CLARO.sellout.rows.forEach(r=>{ const d = String(r[0]).slice(0,10); if(d>REF) return; const c = CH[r[ic]]; if(!c) return; const q = r[iq]||0, k = d.slice(0,7), m = MS[r[im]]||'Outros', same = +d.slice(8,10)<=day;
+      RAW_CLARO.sellout.rows.forEach(r=>{ if(/BUDS|PHOTO|KIT/i.test(r[im]||'')) return; const d = String(r[0]).slice(0,10); if(d>REF) return; const c = CH[r[ic]]; if(!c) return; const q = r[iq]||0, k = d.slice(0,7), m = MS[r[im]]||'Outros', same = +d.slice(8,10)<=day;
         MT[k]=(MT[k]||0)+q; (MMd[k]||(MMd[k]={}))[m]=((MMd[k]||{})[m]||0)+q; (MCd[k]||(MCd[k]={}))[c]=((MCd[k]||{})[c]||0)+q;
         if(same){ MTs[k]=(MTs[k]||0)+q; (MMs[k]||(MMs[k]={}))[m]=((MMs[k]||{})[m]||0)+q; (MCs[k]||(MCs[k]={}))[c]=((MCs[k]||{})[c]||0)+q; } });
       const months = Object.keys(MT).sort().filter(k=>k<=curM).slice(-6), pM = months[months.length-2];
@@ -6752,7 +6752,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
       const chipT = (a,b)=>{ if(!b) return '<span class="vz-chip n">—</span>'; const v=(a-b)/b*100; if(Math.abs(v)<.5) return '<span class="vz-chip n">0%</span>'; return `<span class="vz-chip ${v>=0?'u':'d'}">${v>=0?'▲':'▼'} ${Math.abs(v).toFixed(0)}%</span>`; };
       const pcT = (a,b)=> b ? (a-b)/b*100 : null, sgn = v=> v==null?'—':(Math.abs(v)<.5?'0%':(v>=0?'+':'−')+Math.abs(v).toFixed(0)+'%');
       // realizado todos os canais (mês)
-      let A=0,B=0; const AC={}, BC={}; RAW_CLARO.sellout.rows.forEach(r=>{ const d = String(r[0]).slice(0,10); const c = CH[r[ic]]; if(!c) return; const q = r[iq]||0; if(d>=mIni && d<=REF){ A+=q; AC[c]=(AC[c]||0)+q; } if(d>=pIni && d<=pSame){ B+=q; BC[c]=(BC[c]||0)+q; } });
+      let A=0,B=0; const AC={}, BC={}; RAW_CLARO.sellout.rows.forEach(r=>{ if(/BUDS|PHOTO|KIT/i.test(r[im]||'')) return; const d = String(r[0]).slice(0,10); const c = CH[r[ic]]; if(!c) return; const q = r[iq]||0; if(d>=mIni && d<=REF){ A+=q; AC[c]=(AC[c]||0)+q; } if(d>=pIni && d<=pSame){ B+=q; BC[c]=(BC[c]||0)+q; } });
       // disponibilidade
       let nPair=0, okPair=0; const DM = {}, DR = {};
       stores.forEach(s=>MOD.forEach(x=>{ if(!(s.allowed_products||[]).includes(x.p)) return; const pr=(s.products||[]).find(y=>y.product===x.p)||{}, ok = (pr.estoque||0)>0, g = s.tim_branch||'—';
@@ -6765,7 +6765,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
       const EMB = {s:{n:0,a:0,b:0}, n:{n:0,a:0,b:0}}; const embOf = {}; stores.forEach(s=>{ const k = s.embaixador?'s':'n'; embOf[s.code]=k; EMB[k].n++; });
       const EW = {s:{}, n:{}}; (DATA.devSales||[]).forEach(x=>{ const k = embOf[x.k]; if(!k || x.d>REF) return; if(x.d>=mIni) EMB[k].a+=x.q; if(x.d>=pIni && x.d<=pSame) EMB[k].b+=x.q; const w = mon(x.d); EW[k][w]=(EW[k][w]||0)+x.q; });
 
-      { const dim = new Date(Date.UTC(dt0.getUTCFullYear(), dt0.getUTCMonth()+1, 0)).getUTCDate(); let PF = 0; const PFC = {}; RAW_CLARO.sellout.rows.forEach(r=>{ const d = String(r[0]).slice(0,10); const c = CH[r[ic]]; if(!c) return; if(d>=pIni && d<=pEnd){ PF += r[iq]||0; PFC[c]=(PFC[c]||0)+(r[iq]||0); } });
+      { const dim = new Date(Date.UTC(dt0.getUTCFullYear(), dt0.getUTCMonth()+1, 0)).getUTCDate(); let PF = 0; const PFC = {}; RAW_CLARO.sellout.rows.forEach(r=>{ if(/BUDS|PHOTO|KIT/i.test(r[im]||'')) return; const d = String(r[0]).slice(0,10); const c = CH[r[ic]]; if(!c) return; if(d>=pIni && d<=pEnd){ PF += r[iq]||0; PFC[c]=(PFC[c]||0)+(r[iq]||0); } });
         const proj = A/day*dim, CURF = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'][dt0.getUTCMonth()], PRVF = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'][pmD.getUTCMonth()];
         const dlt = (a,b)=>{ const v = pcT(a,b); return v==null?'':`<i class="${v>=0?'u':'d'}">${v>=0?'▲':'▼'} ${Math.abs(v).toFixed(0)}%</i>`; };
         $('tb-mh').innerHTML = `<div class="mh-a"><span>Realizado em ${CURF} · até ${dd(REF)} · todos os canais</span><b>${fmtInt(A)}<small> un.</small></b><div>${dlt(A,B)} vs ${fmtInt(B)} em ${PRVF} no mesmo período</div></div>
@@ -6816,7 +6816,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
             <div class="mt2-lg">${!M0?`<span>Unidades vendidas de aparelhos (todos os canais) por branch e modelo · sem meta neste mês</span></div>`:`<span>Cada célula: realizado / meta · % de atingimento</span><span><b style="color:#15803D">verde</b> = no ritmo ou acima</span><span><b style="color:#B45309">amarelo</b> = 90–100% do ritmo</span><span><b style="color:#B91C1C">vermelho</b> = abaixo de 90% do ritmo</span>${dia&&!fechado?'<span>traço = onde deveria estar hoje</span>':''}${semB?`<span>${fmtInt(semB)} un. sem branch no sell-out ficaram fora</span>`:''}</div>`}`; } }
       // canais do mês
       { const BY = window.rnMixBy||'mod', AM = {}, BM = {}; const grp = r=>{ const m = MS[r[im]]; if(m) return m; return /V50|Y29/i.test(r[im]) ? 'Phase out' : 'Acessórios'; };
-        RAW_CLARO.sellout.rows.forEach(r=>{ const d = String(r[0]).slice(0,10); if(!CH[r[ic]]) return; const q = r[iq]||0, g = grp(r); if(d>=mIni && d<=REF) AM[g]=(AM[g]||0)+q; if(d>=pIni && d<=pSame) BM[g]=(BM[g]||0)+q; });
+        RAW_CLARO.sellout.rows.forEach(r=>{ if(/BUDS|PHOTO|KIT/i.test(r[im]||'')) return; const d = String(r[0]).slice(0,10); if(!CH[r[ic]]) return; const q = r[iq]||0, g = grp(r); if(d>=mIni && d<=REF) AM[g]=(AM[g]||0)+q; if(d>=pIni && d<=pSame) BM[g]=(BM[g]||0)+q; });
         const MODC = {}; MOD.forEach((x,i)=>MODC[x.m]=['#660099','#3A0059','#F2A33A','#9CA3AF'][i]||'#9CA3AF'); MODC['Phase out']='#C4B5A5'; MODC['Acessórios']='#2F80ED';
         const keys = BY==='mod' ? MOD.map(x=>x.m).concat(['Phase out','Acessórios']).filter(k=>(AM[k]||0)+(BM[k]||0)>0) : Object.keys(COLS), VAl = BY==='mod'?AM:AC, VBl = BY==='mod'?BM:BC, CC = BY==='mod'?MODC:COLS;
         $('tb-ch-t').innerHTML = `Realizado no mês por <div class="vz-tg sm" id="tb-mix"><button type="button" data-b="mod" class="${BY==='mod'?'on':''}">Modelo</button><button type="button" data-b="ch" class="${BY==='ch'?'on':''}">Canal</button></div><small>todos os canais</small>`;
@@ -6826,7 +6826,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
           + keys.map(c=>{ const a=VAl[c]||0, b=VBl[c]||0; return `<div class="cm-r"><span><em style="background:${CC[c]}"></em>${c}</span><b>${fmtInt(a)}</b><span>${A?fmtInt(a/A*100):0}%</span><span class="m">${fmtInt(b)}</span><span>${chipT(a,b)}</span></div>`; }).join('')
           + `<div class="cm-r t"><span>Total</span><b>${fmtInt(A)}</b><span>100%</span><span class="m">${fmtInt(B)}</span><span>${chipT(A,B)}</span></div>`; }
       // modelo × regional (lojas próprias, mês)
-      { const VA = {}, VB = {}; (DATA.devSales||[]).concat(DATA.accSales||[]).forEach(x=>{ if(!codes.has(x.k) || x.d>REF) return; const g = storeBy[x.k].tim_branch||'—', m0 = sh(x.p), m = MOD.some(y=>y.m===m0) ? m0 : (PHASE_OUT_PRODUCTS.has(x.p) ? 'Phase out' : (DATA.accSales||[]).length && !/^JOVI /.test(x.p) ? 'Acessórios' : PHASE_OUT_PRODUCTS.has(x.p)||/V50|Y29/i.test(x.p) ? 'Phase out' : 'Acessórios'); if(x.d>=mIni){ (VA[g]||(VA[g]={}))[m]=((VA[g]||{})[m]||0)+x.q; } if(x.d>=pIni && x.d<=pSame){ (VB[g]||(VB[g]={}))[m]=((VB[g]||{})[m]||0)+x.q; } });
+      { const VA = {}, VB = {}; (DATA.devSales||[]).forEach(x=>{ if(!codes.has(x.k) || x.d>REF) return; const g = storeBy[x.k].tim_branch||'—', m0 = sh(x.p), m = MOD.some(y=>y.m===m0) ? m0 : (PHASE_OUT_PRODUCTS.has(x.p) ? 'Phase out' : (DATA.accSales||[]).length && !/^JOVI /.test(x.p) ? 'Acessórios' : PHASE_OUT_PRODUCTS.has(x.p)||/V50|Y29/i.test(x.p) ? 'Phase out' : 'Acessórios'); if(x.d>=mIni){ (VA[g]||(VA[g]={}))[m]=((VA[g]||{})[m]||0)+x.q; } if(x.d>=pIni && x.d<=pSame){ (VB[g]||(VB[g]={}))[m]=((VB[g]||{})[m]||0)+x.q; } });
         const ms = MOD.map(x=>x.m).concat(['Phase out','Acessórios'].filter(m=>RC.some(g=>((VA[g]||{})[m]||0)+((VB[g]||{})[m]||0)>0))), rs = RC.slice().sort((a,b)=>ms.reduce((t,m)=>t+((VA[b]||{})[m]||0),0)-ms.reduce((t,m)=>t+((VA[a]||{})[m]||0),0));
         const MCOL = ms.map((m,i)=>({'Phase out':'#C4B5A5','Acessórios':'#2F80ED'})[m] || ['#660099','#3A0059','#F2A33A','#9CA3AF'][i] || '#6B7280'), tot = g=>ms.reduce((t,m)=>t+((VA[g]||{})[m]||0),0), totb = g=>ms.reduce((t,m)=>t+((VB[g]||{})[m]||0),0);
         const tm = m=>rs.reduce((t,g)=>t+((VA[g]||{})[m]||0),0), tmb = m=>rs.reduce((t,g)=>t+((VB[g]||{})[m]||0),0), TT = ms.reduce((t,m)=>t+tm(m),0), TB = ms.reduce((t,m)=>t+tmb(m),0), mx = Math.max(1,...rs.map(tot));
