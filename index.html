@@ -8062,7 +8062,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
       const pts = wKeys.slice(1).map((k,i)=>{ const prev=wkMap[wKeys[i]], cur=wkMap[k]; const g = prev===0 ? (cur===0?0:100) : (cur-prev)/prev*100; return { k, cur, prev, g:Math.round(g*10)/10 }; });
       const fmtD = iso=>{ const [y,m,d]=iso.split('-'); return `${d}/${m}`; };
       const endOf = iso=>{ const [y,m,d]=iso.split('-').map(Number); return new Date(Date.UTC(y,m-1,d+6)).toISOString().slice(0,10); };
-      const POS='#1A9463', NEG='#C8372D';
+      const POS='#1A9463', NEG='#660099';
       const labelPlugin = { id:'growthLabels', afterDatasetsDraw(ch){
         const ctx=ch.ctx, meta=ch.getDatasetMeta(0); ctx.save();
         ctx.font="600 10.5px 'IBM Plex Sans', sans-serif"; ctx.textAlign='center';
