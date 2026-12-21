@@ -777,6 +777,9 @@ table.rw-tb td.rw-oc{color:#9aa1af; background:#F7F7F8; font-size:10.5px; font-s
   .dl-pill::before{content:""; width:6px; height:6px; border-radius:50%; background:currentColor;}
   .dl-pill.s-STOCK-OUT{background:#FBE6EA; color:#B50F2B;}
   .dl-pill.s-WARNING{background:#FDF0CC; color:#8A5A00;}
+  .dl-pill.s-HEAVY{background:#F6ECD9; color:#8A5A00;}
+  .dj{border-radius:5px;padding:1px 6px;display:inline-block}.dj.dj-out{color:#C8352E !important;background:#FBE9E8 !important}.dj.dj-warn{color:#B97A00 !important;background:#FDF3DC !important}.dj.dj-ok{color:#1D8A4E !important;background:#E3F4EA !important}.dj.dj-heavy{color:#8A5A00 !important;background:#F6ECD9 !important}.dj.dj-over{color:#5B5F73 !important;background:#ECEEF3 !important}
+  .sd-st.h{color:#8A5A00;} .sd-st.h i{background:#8A5A00;}
   .dl-pill.s-OK{background:#DDF3E3; color:#0A7A2A;}
   .dl-pill.s-OVERSTOCK{background:#141B2E; color:#fff;}
   .cr-kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:6px 0 14px;}
@@ -2011,7 +2014,7 @@ table.rw-tb td.rw-oc{color:#9aa1af; background:#F7F7F8; font-size:10.5px; font-s
   .sd-t tr.sd-tot td{position:sticky; bottom:0; z-index:1; background:#EEE3F4 !important; color:#3A0059; font-weight:800; border-top:2px solid #4E0078; border-bottom:0; padding:9px 8px;}
   .sd-t tbody tr:not(.sd-tot):hover td{background:#FBF7FD;}
   .sd-pr{font-size:10.5px; font-weight:800;} .sd-pr i{display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:5px;} .sd-pr.ft i{background:#16A34A;} .sd-pr.pt i{background:#F59E0B;}
-  .sd-st{font-size:10.5px; font-weight:800;} .sd-st i{display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:5px;} .sd-st.r{color:#B91C1C;} .sd-st.r i{background:#660099;} .sd-st.y{color:#B45309;} .sd-st.y i{background:#F59E0B;} .sd-st.g{color:#047857;} .sd-st.g i{background:#16A34A;} .sd-st.k{color:#111827;} .sd-st.k i{background:#111827;}
+  .sd-st{font-size:10.5px; font-weight:800;} .sd-st i{display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:5px;} .sd-st.r{color:#B91C1C;} .sd-st.r i{background:#C8352E;} .sd-st.y{color:#B45309;} .sd-st.y i{background:#F59E0B;} .sd-st.g{color:#047857;} .sd-st.g i{background:#16A34A;} .sd-st.k{color:#111827;} .sd-st.k i{background:#111827;}
   .sd-core{font-size:9px; font-weight:800; color:#fff; background:#660099; border-radius:6px; padding:0 5px;}
   .sd-box{padding:0 !important; overflow:hidden;} .sd-box .sd-bar{padding:16px 18px 12px; border-bottom:2px solid #E8D9F1; background:linear-gradient(#fff,#FCF9FE);}
   .sd-q{display:flex; align-items:center; gap:6px; border:1.5px solid #E5E7EB; border-radius:999px; padding:0 8px 0 12px; background:#fff; color:#9CA3AF; min-width:300px; transition:.15s;} .sd-q:focus-within{border-color:#660099; box-shadow:0 0 0 3px #FBE4E1; color:#660099;}
@@ -4466,7 +4469,7 @@ table.rw-tb td.rw-oc{color:#9aa1af; background:#F7F7F8; font-size:10.5px; font-s
       <div class="sd-r">
         <label class="sd-q"><svg viewBox="0 0 20 20" width="15" height="15"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="text" id="dl-search" placeholder="Buscar loja, código ou CD" autocomplete="off"><button type="button" id="sd-qx" title="Limpar">×</button></label>
         <select id="dl-model" class="sd-mod"><option value="">Todos os modelos</option></select>
-        <select id="dl-status"><option value="">Todos os status</option><option value="STOCK-OUT">Ruptura</option><option value="WARNING">Atenção</option><option value="OK">OK</option><option value="OVERSTOCK">Excesso</option></select>
+        <select id="dl-status"><option value="">Todos os status</option><option value="STOCK-OUT">Ruptura</option><option value="WARNING">Atenção</option><option value="OK">OK</option><option value="HEAVY">Pesado</option><option value="OVERSTOCK">Excesso</option></select>
         <select id="dl-weeks"><option value="4">Sell-out 4 semanas</option><option value="8">Sell-out 8 semanas</option><option value="12">Sell-out 12 semanas</option></select>
         <button type="button" id="sd-more">+ Semanas</button>
         <button type="button" id="sd-avg">+ Médias</button>
@@ -4474,7 +4477,7 @@ table.rw-tb td.rw-oc{color:#9aa1af; background:#F7F7F8; font-size:10.5px; font-s
         <button type="button" id="dl-copy">Copiar</button>
         <button type="button" id="sd-xl">Exportar Excel</button>
       </div>
-      <div class="sd-note">Uma linha por loja do cluster. DoS (−) = estoque da loja + trânsito ÷ venda média diária dos últimos 30 dias. Status: zero peças ou menos de 3 com giro = Ruptura; sem venda no período = Excesso; até 30 dias = OK; 30 a 45 = Atenção; acima de 45 = Excesso. CD = estoque principal do CD que abastece a loja.</div>
+      <div class="sd-note">Uma linha por loja do cluster. DoS (−) = estoque da loja + trânsito ÷ venda média diária dos últimos 30 dias. Status pela régua JOVI: zero ou 1 peça = Ruptura; sem venda no período = Excesso; abaixo de 15 dias = Ruptura; 15 a 30 = Atenção; 30 a 60 = OK; 60 a 90 = Pesado; acima de 90 = Excesso. CD = estoque principal do CD que abastece a loja.</div>
     </div>
       <div class="sd-scroll" id="sd-scroll">
         <table id="dl-table" class="sd-t">
@@ -5862,6 +5865,10 @@ const DOS_D = 30;
 function dosFx(d){ return d==null ? 'noso' : d<15 ? 'out' : d<30 ? 'warn' : d<60 ? 'ok' : d<=90 ? 'heavy' : 'over'; }
 const DOS_LAB = {out:'STOCK-OUT', warn:'WARNING', ok:'OK', heavy:'HEAVY', over:'OVERSTOCK', noso:'W/O SO', woso:'fora (loja nunca vendeu)', nr:'fora (nunca recebeu)'};
 const DOS_COR = {out:'#C8352E', warn:'#B97A00', ok:'#1D8A4E', heavy:'#8A5A00', over:'#5B5F73', noso:'#16182A'};
+function dosJK(v){ return v==null ? 'noso' : dosFx(v); }
+function dosJC(v){ return 'dj dj-'+dosJK(v); }
+function dosJCol(v){ return DOS_COR[dosJK(v)]; }
+function dosJSt(v){ return ({out:'STOCK-OUT',warn:'WARNING',ok:'OK',heavy:'HEAVY',over:'OVERSTOCK'})[dosFx(v)]; }
 const DOS_BG  = {out:'#FBE9E8', warn:'#FDF3DC', ok:'#E3F4EA', heavy:'#F6ECD9', over:'#ECEEF3', noso:'#E4E6EB'};
 function parSt(e, t, v30, lojaEver, modEver){ if(!lojaEver) return 'woso'; const q = (+e||0)+(+t||0); if(q<=0) return modEver ? 'out' : 'nr'; if(!(v30>0)) return 'over'; if(q<=1) return 'out'; return dosFx(q/(v30/DOS_D)); }
 let embFilter = ''; // '' todas · 'com' só com embaixador · 'sem' sem embaixador
@@ -6827,9 +6834,9 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
     const isDv = p=> !/BUDS|TWS/i.test(p) && !((DATA.products.find(x=>x.product===p)||{}).is_accessory);
     const ok = p=> isDv(p) && (!modelFilter || p===modelFilter);
     const stores = storesIn;
-    const B = [['< 7 dias','#3A0059'],['7–30','#B5170D'],['30–60','#660099'],['60–90','#B98AD6'],['> 90 dias','#9CA3AF'],['Sem venda 4 sem.','#374151'],['Sem estoque e sem venda','#E5E7EB']].map(([l,c])=>({l,c,n:0,st:0}));
+    const B = [['< 15 dias · stock-out',DOS_COR.out],['15–30 · warning',DOS_COR.warn],['30–60 · ok',DOS_COR.ok],['60–90 · heavy',DOS_COR.heavy],['> 90 · overstock',DOS_COR.over],['Sem venda 30 dias','#374151'],['Sem estoque e sem venda','#E5E7EB']].map(([l,c])=>({l,c,n:0,st:0}));
     stores.forEach(st=>{ const P = (st.products||[]).filter(y=>ok(y.product)); const est = P.reduce((a,y)=>a+(y.estoque||0)+(y.transferencia||0),0), v = P.reduce((a,y)=>a+(y.sales_4w||0),0);
-      const i = (!est && !v) ? 6 : !v ? 5 : (()=>{ const d = est/(v/30); return d<7?0:d<30?1:d<60?2:d<90?3:4; })(); B[i].n++; B[i].st += est; });
+      const i = (!est && !v) ? 6 : !v ? 5 : (()=>{ const d = est/(v/30); return ({out:0,warn:1,ok:2,heavy:3,over:4})[dosFx(d)]; })(); B[i].n++; B[i].st += est; });
     const N = B.reduce((a,b)=>a+b.n,0), ST = B.reduce((a,b)=>a+b.st,0);
     const pct = v=> N ? (Math.round(v/N*1000)/10).toLocaleString('pt-BR',{minimumFractionDigits:1, maximumFractionDigits:1})+'%' : '0%';
     // rosca em SVG
@@ -7051,7 +7058,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
             <td><b>${fmtInt(x.c)}</b></td><td class="mu">${fmtInt(x.pv)}</td><td>${chp(x.c,x.pv)}</td>
             <td>${x.meta?`<div class="pm-mt"><div class="mt-trk"><i style="width:${Math.min(100,x.c/x.meta*100).toFixed(1)}%; background:${x.c/x.meta>=expct?'#10B981':x.c/x.meta>=expct*0.8?'#F59E0B':'#660099'}"></i><span class="mt-ex" style="left:${(expct*100).toFixed(1)}%"></span></div><span>${pp(x.c/x.meta)}</span></div>`:'<span class="ex-mu">—</span>'}</td>
             <td>${fmtInt(x.l7)}</td><td>${pmReg?`<span class="ex-mu">${pmReg}</span>`:tr?`<b>${tr[0]}</b> <small>${tr[1]} un.</small>`:'<span class="ex-mu">—</span>'}</td>
-            <td>${fmtInt(x.est+x.trn)}</td><td>${fmtInt(x.cd)}</td><td>${x.dos==null?'<span class="ex-mu">sem venda</span>':`<span class="jsr-dos ${x.dos<30?'r':x.dos>90?'y':'g'}">${x.dos} dias</span>`}</td>
+            <td>${fmtInt(x.est+x.trn)}</td><td>${fmtInt(x.cd)}</td><td>${x.dos==null?'<span class="ex-mu">sem venda</span>':`<span class="jsr-dos ${dosJC(x.dos)}">${x.dos} dias</span>`}</td>
             <td>${x.cl.length?`<b style="color:${x.zer.length/x.cl.length>0.4?'#B91C1C':'#111827'}">${x.zer.length}</b> <small>de ${x.cl.length}</small>`:'<span class="ex-mu">—</span>'}</td></tr>`
             + (open ? `<tr class="pm-x"><td colspan="11"><div class="pm-xl"><div><div class="jr-slh">Lojas que mais vendem ${shN(x.p)} em ${mLab}</div>${S10.map(([k,q],i)=>`<div class="jr-s" style="grid-template-columns:20px minmax(0,1fr) 40px 50px;"><span class="jr-n${i===0?' t':''}">${i+1}</span><span class="jr-sn">${stBy[k].name}</span><span class="ex-mu">${stBy[k].regional}</span><b>${q}</b></div>`).join('') || '<div class="ex-mu">Sem venda no mês</div>'}</div>
                 <div><div class="jr-slh">Lojas do cluster zeradas (${x.zer.length})</div><div class="pm-zl">${x.zer.slice(0,40).map(st=>`<span>${st.name.replace(/^L[SR] /,'')} <small>${st.regional}</small></span>`).join('') || '<span class="ex-mu">nenhuma</span>'}${x.zer.length>40?`<span class="ex-mu">+${x.zer.length-40}</span>`:''}</div></div></div></td></tr>` : ''); }).join('')
@@ -7564,7 +7571,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
       const tot = o ? o.loja+o.trans+o.cd : 0, m4 = arr.slice(-4).reduce((x,y)=>x+y,0)/4, cob = m4>0 ? tot/m4 : null;
       return `<div class="rn-mc"><div class="rn-mh"><b>${m}</b>${PHASE_OUT_PRODUCTS.has(full?full.product:'')?'<span class="rn-po">phase out</span>':''}</div><div class="rn-mv">${fmtInt(a)} <small>un. na ${W(wk(0))}</small></div><div>${arrow(pc(a,b))} vs semana anterior</div>
         <svg width="100%" height="${shh}" viewBox="0 0 ${sw} ${shh}" preserveAspectRatio="none"><polyline fill="none" stroke="#660099" stroke-width="2" points="${pts}"/></svg>
-        <div class="rn-mf"><span>estoque <b>${fmtInt(tot)}</b></span><span>DoS <b class="${cob==null?'':cob*7<15?'rn-dn':cob*7>60?'rn-x':'rn-up'}">${cob==null?'—':fmtInt(cob*7)+' d'}</b></span><span>zerado em <b class="${o&&o.zero?'rn-dn':''}">${o?o.zero:0}</b> lojas</span></div></div>`; }).join('');
+        <div class="rn-mf"><span>estoque <b>${fmtInt(tot)}</b></span><span>DoS <b class="${cob==null?'':cob*7<30?'rn-dn':cob*7>90?'rn-x':'rn-up'}">${cob==null?'—':fmtInt(cob*7)+' d'}</b></span><span>zerado em <b class="${o&&o.zero?'rn-dn':''}">${o?o.zero:0}</b> lojas</span></div></div>`; }).join('');
     // mapa de calor regional Vivo (lojas próprias)
     { const regs = claroRegs(stores); const vals = regs.flatMap(g=>w8.map(w=>(RW[g]||{})[w]||0)); const mx = Math.max(1,...vals);
       const col = v=>{ const t = v/mx; return `rgba(102,0,153,${(0.06+t*0.85).toFixed(2)})`; };
@@ -7579,7 +7586,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
     const MOD = LIN.map(p=>{ const o = inv[p], m = sh(p); const v30l = stores.reduce((a,s)=>a+Math.max(0,(((s.products||[]).find(y=>y.product===p))||{}).sales_4w||0),0);
       const tot = o.loja+o.trans+o.cd, v30c = V30C[m]||v30l; let zt = 0; stores.forEach(s=>{ if(!(s.allowed_products||[]).includes(p)) return; const pr=(s.products||[]).find(q=>q.product===p)||{}; if(!(pr.estoque>0) && pr.transferencia>0) zt++; });
       return {p, m, o, tot, v30l, v30c, dosL: v30l>0 ? (o.loja+o.trans)/(v30l/30) : null, dosT: v30c>0 ? tot/(v30c/30) : null, zt}; });
-    const dosCls = v=> v==null ? 'n' : v<15 ? 'r' : v<30 ? 'a' : v<=60 ? 'g' : 'x';
+    const dosCls = v=> v==null ? 'n' : dosJC(v);
     const dosTag = v=>`<span class="rn-dos2 ${dosCls(v)}">${v==null?'—':fmtInt(v)+' d'}</span>`;
     const sumL = MOD.reduce((a,x)=>a+x.o.loja,0), sumT = MOD.reduce((a,x)=>a+x.tot,0), sv30l = MOD.reduce((a,x)=>a+x.v30l,0), sv30c = MOD.reduce((a,x)=>a+x.v30c,0);
     const sumLT = MOD.reduce((a,x)=>a+x.o.loja+x.o.trans,0), DL = sv30l ? sumLT/(sv30l/30) : null, DT = sv30c ? sumT/(sv30c/30) : null;
@@ -7588,7 +7595,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
     const zTrans = MOD.reduce((a,x)=>a+x.zt,0);
     // capa
     $('rn-kpis').innerHTML = big('Estoque Vivo', fmtInt(totLoja+totTr+totCD), `loja <b>${fmtInt(totLoja)}</b> · trânsito <b>${fmtInt(totTr)}</b> · CD <b>${fmtInt(totCD)}</b>`)
-      + big('DoS', `${DL==null?'—':fmtInt(DL)} d`, `(loja + trânsito) ÷ venda das lojas nos últimos 30 dias · <b>${DT==null?'—':fmtInt(DT)} d</b> considerando trânsito + CD e todos os canais`, DL!=null&&DL<20?'bad':'')
+      + big('DoS', `${DL==null?'—':fmtInt(DL)} d`, `(loja + trânsito) ÷ venda das lojas nos últimos 30 dias · <b>${DT==null?'—':fmtInt(DT)} d</b> considerando trânsito + CD e todos os canais`, DL!=null&&DL<15?'bad':'')
       + big('Lojas zeradas', fmtInt(lojasZer.size), `<b>${zeroRep}</b> modelos do cluster zerados · ${zTrans} já com reposição a caminho · <b>${zeroRep-zTrans}</b> sem nada vindo`, 'bad')
       + (sgTot ? big('Abastecimento sugerido', fmtInt(sgTot.nec), `para <b>${sgTot.l}</b> lojas (${SG.mods.map(sh).join(', ')}) · CD atende <b>${fmtInt(sgTot.at)}</b> · faltam <b class="rn-dn">${fmtInt(sgTot.nec-sgTot.at)}</b>`) : '');
     { const a0 = (WC[wk(0)]||{})['Lojas próprias']||0, a1 = (WC[wk(1)]||{})['Lojas próprias']||0; $('rn-sub').innerHTML += ` · lojas próprias ${W(wk(0))}: <b>${fmtInt(a0)} un.</b> ${arrow(pc(a0,a1))} · todos os canais: ${fmtInt(T0)} un.`; }
@@ -7596,8 +7603,8 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
     { const P = [], N = [];
       MOD.filter(x=>x.dosT!=null && x.dosT>=30 && x.dosT<=60).forEach(x=>P.push(`<b>${x.m}</b> com ${fmtInt(x.dosT)} dias de estoque no canal (${fmtInt(x.tot)} un.).`));
       MOD.filter(x=>x.o.cd>0 && x.o.zero>0).forEach(x=>P.push(`<b>${x.m}</b>: ${fmtInt(x.o.cd)} no CD para repor as ${x.o.zero} lojas zeradas.`));
-      MOD.filter(x=>x.dosT!=null && x.dosT<20).forEach(x=>N.push(`<b>${x.m}</b> só tem <b>${fmtInt(x.dosT)} dias</b> de estoque no canal e está zerado em ${x.o.zero} lojas${x.o.cd?'':' — CD sem estoque'}.`));
-      MOD.filter(x=>x.dosT!=null && x.dosT>120).forEach(x=>N.push(`<b>${x.m}</b> parado: ${fmtInt(x.dosT)} dias de estoque (${fmtInt(x.tot)} un.).`));
+      MOD.filter(x=>x.dosT!=null && x.dosT<15).forEach(x=>N.push(`<b>${x.m}</b> só tem <b>${fmtInt(x.dosT)} dias</b> de estoque no canal e está zerado em ${x.o.zero} lojas${x.o.cd?'':' — CD sem estoque'}.`));
+      MOD.filter(x=>x.dosT!=null && x.dosT>90).forEach(x=>N.push(`<b>${x.m}</b> parado: ${fmtInt(x.dosT)} dias de estoque (${fmtInt(x.tot)} un.).`));
       if(sgTot && sgTot.nec>sgTot.at) N.push(`O CD cobre só <b>${fmtInt(sgTot.at/Math.max(1,sgTot.nec)*100)}%</b> do abastecimento sugerido: faltam ${fmtInt(sgTot.nec-sgTot.at)} un.`);
       $('rn-pos').innerHTML = P.slice(0,3).map(t=>`<li>${t}</li>`).join('') || '<li class="muted">—</li>'; $('rn-neg').innerHTML = N.slice(0,4).map(t=>`<li>${t}</li>`).join(''); }
     // 1. estoque e DoS por modelo
@@ -7637,7 +7644,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
       MOD.filter(x=>false).forEach(x=>H.push(`<b>${x.m}</b> com cobertura de ${fmtInt(x.dosT)} dias e ruptura em ${x.o.zero} lojas${x.o.cd?'':' — sem estoque no CD'}.`));
       MOD.filter(x=>x.o.zero>0).forEach(x=>{ const g = sgM(x.p); if(g && g.f>0) return H.push(`<b>${x.m}</b>: ruptura em ${x.o.zero} lojas; o CD atende ${fmtInt(g.at/Math.max(1,g.nec)*100)}% do envio sugerido (faltam ${fmtInt(g.f)} un.).`); H.push(x.o.cd>=x.o.zero ? `<b>${x.m}</b>: ${fmtInt(x.o.cd)} un. no CD, suficientes para repor as ${x.o.zero} lojas com ruptura.` : `<b>${x.m}</b>: ruptura em ${x.o.zero} lojas e apenas ${fmtInt(x.o.cd)} un. no CD — reposição depende de nova entrega.`); });
       if(sgTot && sgF>0) H.push(`O CD cobre ${fmtInt(sgTot.at/Math.max(1,sgTot.nec)*100)}% do abastecimento sugerido; ${fmtInt(sgF)} un. dependem de nova entrega.`);
-      MOD.filter(x=>x.dosT!=null && x.dosT>120).forEach(x=>H.push(`<b>${x.m}</b> com giro baixo (${fmtInt(x.tot)} un. em estoque).`));
+      MOD.filter(x=>x.dosT!=null && x.dosT>90).forEach(x=>H.push(`<b>${x.m}</b> com giro baixo (${fmtInt(x.tot)} un. em estoque).`));
       $('rx-hl').innerHTML = H.slice(0,5).map(t=>`<li>${t}</li>`).join('');
       // 1 vendas por modelo
       $('rx-v-mod').innerHTML = `<thead><tr><th>Modelo</th>${W6.map(w=>`<th class="${w===w0?'cur':''}">${W(w)}</th>`).join('')}<th>Var.</th><th>Part.</th></tr></thead><tbody>`
@@ -7662,7 +7669,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
     // ===== visual executivo =====
     { const w0 = wk(0), w1 = wk(1);
       const chip = (a,b)=>{ if(!b) return '<span class="vz-chip n">—</span>'; const v=(a-b)/b*100; return `<span class="vz-chip ${v>=0?'u':'d'}">${v>=0?'▲':'▼'} ${Math.abs(v).toFixed(0)}%</span>`; };
-      const st = v=> v==null?['n','sem venda'] : v<15?['r','Crítico'] : v<30?['a','Atenção'] : v<=60?['g','Saudável'] : ['x','Excesso'];
+      const st = v=> v==null?['n','sem venda'] : [dosJC(v), ({out:'Stock-out',warn:'Warning',ok:'OK',heavy:'Heavy',over:'Overstock'})[dosFx(v)]];
       const sgF = sgTot ? sgTot.nec-sgTot.at : 0;
       // resumo
       const spark = arr=>{ const mx=Math.max(1,...arr), W=120, H=34; const pts=arr.map((v,i)=>`${(i/(arr.length-1)*W).toFixed(1)},${(H-3-v/mx*(H-8)).toFixed(1)}`); return `<svg class="vz-sp" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polyline points="${pts.join(' ')}" fill="none" stroke="#660099" stroke-width="2.2" stroke-linejoin="round"/><circle cx="${W}" cy="${pts[pts.length-1].split(',')[1]}" r="3.2" fill="#660099"/></svg>`; };
@@ -7711,7 +7718,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
     // ===== v7: crescimento (semana/mês) / estoques / reposição =====
     { const w0 = wk(0), w1 = wk(1), GM = window.rnGrow||'mes';
       { const zr = (()=>{ const ws = Object.keys({}); return null; })();
-        const REGD = RC.map(g=>{ const Ls = stores.filter(s=>s.tim_branch===g); let e=0,v=0; MOD.forEach(x=>Ls.forEach(s=>{ const pr=(s.products||[]).find(y=>y.product===x.p)||{}; e+=(pr.estoque||0)+(pr.transferencia||0); v+=Math.max(0,pr.sales_4w||0); })); const d = v>0?e/(v/30):null; return {g, d, c: d==null?'n':d<15?'r':d<30?'a':d<=60?'g':'x'}; }).sort((a,b)=>(a.d??999)-(b.d??999));
+        const REGD = RC.map(g=>{ const Ls = stores.filter(s=>s.tim_branch===g); let e=0,v=0; MOD.forEach(x=>Ls.forEach(s=>{ const pr=(s.products||[]).find(y=>y.product===x.p)||{}; e+=(pr.estoque||0)+(pr.transferencia||0); v+=Math.max(0,pr.sales_4w||0); })); const d = v>0?e/(v/30):null; return {g, d, c: d==null?'n':dosJC(d)}; }).sort((a,b)=>(a.d??999)-(b.d??999));
         window.__RN = {T0, T1, w0, w1, wl:W(w0), w1l:W(w1), wrange:`${dd(w0)} a ${dd(addD(w0,6))}/${w0.slice(0,4)}`, refl:dd(REF), estl:dd(DATA.meta.stock_date||REF), w8v:w8.map(wTot), w8l:w8.map(W), MOD, WM0:WM[w0]||{}, WM1:WM[w1]||{}, CHN:Object.keys(COLS), WC0:WC[w0]||{}, WC1:WC[w1]||{}, RC, RW, REGD, wMinl:''}; }
       const chip = (a,b)=>{ if(!b) return '<span class="vz-chip n">—</span>'; const v=(a-b)/b*100; return `<span class="vz-chip ${v>=0?'u':'d'}">${v>=0?'▲':'▼'} ${Math.abs(v).toFixed(0)}%</span>`; };
       const pct = (a,b)=> b? (a-b)/b*100 : null;
@@ -8036,7 +8043,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
     const PD = window.__RN_PEDIDO;
     if(PD){ const tot = PD.pedido.reduce((a,r)=>a+r[3],0), dz = PD.pedido.reduce((a,r)=>a+r[1],0), jn = PD.pedido.reduce((a,r)=>a+r[2],0);
       $('rn-ped').innerHTML = `<div class="rn-pt"><span>Pedido Vivo · dez + jan</span><b>${fmtInt(tot)}</b><small>dezembro ${fmtInt(dz)} · janeiro ${fmtInt(jn)}</small></div>` + PD.pedido.filter(r=>r[3]).map(r=>`<div class="rn-pm"><b>${r[0]}</b><div class="rn-pv">${fmtInt(r[3])}</div><div class="rn-pbar"><div style="width:${r[1]/Math.max(1,r[3])*100}%;" title="dezembro"></div></div><small>dez <b>${fmtInt(r[1])}</b> · jan <b>${fmtInt(r[2])}</b></small></div>`).join('');
-      const dos = v=>`<span class="rn-dos ${v<15?'r':v<=60?'g':'a'}">${fmtInt(v)} d</span>`;
+      const dos = v=>`<span class="rn-dos ${dosJC(v)}">${fmtInt(v)} d</span>`;
       $('rn-roll').innerHTML = `<thead><tr><th>Modelo</th><th>Início dez</th><th>− Venda dez</th><th>+ Compra dez</th><th>Fim dez</th><th>− Venda jan</th><th>+ Compra jan</th><th>Fim jan</th></tr></thead><tbody>` + PD.roll.map(r=>`<tr><td><b>${r[0]}</b></td><td>${fmtInt(r[4])} ${dos(r[5])}</td><td class="rn-mut">${fmtInt(Math.abs(r[6]))}</td><td class="rn-buy">${r[7]?'+'+fmtInt(r[7]):'—'}</td><td>${fmtInt(r[8])} ${dos(r[9])}</td><td class="rn-mut">${fmtInt(Math.abs(r[10]))}</td><td class="rn-buy">${r[11]?'+'+fmtInt(r[11]):'—'}</td><td>${fmtInt(r[12])} ${dos(r[13])}</td></tr>`).join('') + '</tbody>';
       const mxr = Math.max(1,...PD.claro.map(r=>r[4]));
       $('rn-pclaro').innerHTML = PD.claro.slice().sort((a,b)=>b[4]-a[4]).map(r=>`<div class="rn-pr"><b>${r[0]}</b><div class="rn-prb"><div style="width:${r[1]/mxr*100}%; background:#3A0059;" title="Y600 PRO ${r[1]}"></div><div style="width:${r[2]/mxr*100}%; background:#660099;" title="Y21 ${r[2]}"></div></div><span>${fmtInt(r[4])}</span></div>`).join('') + '<div class="rn-lg"><span><i style="background:#3A0059"></i>Y600 PRO</span><span><i style="background:#660099"></i>Y21</span></div>';
@@ -8451,7 +8458,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
     const T = rows.reduce((a,r)=>({est:a.est+r.est, tr:a.tr+r.tr, sm:a.sm+r.sm, s30:a.s30+r.s30, need:a.need+r.need, zer:a.zer+(r.zer?1:0)}),{est:0,tr:0,sm:0,s30:0,need:0,zer:0});
     const dosT = dosStd(T.est+T.tr, rows.reduce((a,r)=>a+r.s4,0));
     const nProm = rows.filter(r=>r.s.promotor==='FULL TIME'||r.s.promotor==='PART TIME').length, nEmb = rows.filter(r=>r.s.embaixador).length;
-    const dosC = v=> v==null ? '<span class="ex-mu">sem venda</span>' : `<span class="ex-c ${v<30?'r':v>90?'y':'g'}">${v} dias</span>`;
+    const dosC = v=> v==null ? '<span class="ex-mu">sem venda</span>' : `<span class="ex-c ${dosJC(v)}">${v} dias</span>`;
     const pill = (arr,cur,attr,lab)=>arr.map(v=>`<button type="button" data-${attr}="${v}" class="${v===cur?'on':''}">${lab?lab(v):v}</button>`).join('');
     // ---- ranking + cards de regional ----
     const MNr = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
@@ -8661,7 +8668,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
           <td class="sep"><b>${fmtInt(fo)}</b></td><td>${mbar(fo,m,'#1F2937')}</td><td>${dtx(dv(fo,fop))}</td>
           <td class="sep"><b>${fmtInt(so)}</b></td><td>${mbar(so,m,'#660099')}</td><td>${dtx(dv(so,sop))}</td>
           <td class="sep">${fmtInt(p.store_stock||0)}</td><td>${t?fmtInt(t):'<span class="rq-m">0</span>'}</td><td>${fmtInt(p.cd_stock||0)}</td>
-          <td>${dos==null?'<span class="rq-m">sem venda</span>':`<span class="rq-t ${dos<20?'r':dos<=60?'g':dos<=90?'a':'r'}">${dos} d</span>`}</td>
+          <td>${dos==null?'<span class="rq-m">sem venda</span>':`<span class="rq-t ${dosJC(dos)}">${dos} d</span>`}</td>
           <td>${rp==null?'—':`<span class="rq-t ${rp>=0.3?'r':rp>=0.15?'a':'g'}">${Math.round(rp*100)}%</span><small class="rq-s" style="display:block;">${p.n_stores_zero}/${p.n_stores_allowed} lojas</small>`}</td>
           <td class="sep">${chg?`<b style="color:#0E7490">+${fmtInt(chg)}</b>`:'<span class="rq-m">—</span>'}</td></tr>`; }).join('');
       const foA = sum(FT,m0,REF), foAP = sum(FT,pm0,pm1), soA = sum(SAll,m0,REF), soAP = sum(SAll,pm0,pm1);
@@ -8675,7 +8682,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
           <td class="sep"><b>${fmtInt(foA)}</b></td><td>${mbar(foA,TT.m,'#1F2937')}</td><td>${dtx(dv(foA,foAP))}</td>
           <td class="sep"><b>${fmtInt(soA)}</b></td><td>${mbar(soA,TT.m,'#660099')}</td><td>${dtx(dv(soA,soAP))}</td>
           <td class="sep"><b>${fmtInt(TT.ls)}</b></td><td><b>${fmtInt(TT.tr)}</b></td><td><b>${fmtInt(TT.cd)}</b></td>
-          <td>${dT==null?'—':`<span class="rq-t ${dT<20?'r':dT<=60?'g':dT<=90?'a':'r'}">${dT} d</span>`}</td>
+          <td>${dT==null?'—':`<span class="rq-t ${dosJC(dT)}">${dT} d</span>`}</td>
           <td>${rT==null?'—':`<span class="rq-t ${rT>=0.3?'r':rT>=0.15?'a':'g'}">${Math.round(rT*100)}%</span><small class="rq-s" style="display:block;">${TT.z} de ${TT.al} posições</small>`}</td>
           <td class="sep">${TT.chg?`<b style="color:#0E7490">+${fmtInt(TT.chg)}</b>`:'—'}</td></tr>`;
       return `<div class="panel" style="margin-top:14px;"><div class="panel-title">Produto · meta e estoque hoje</div>
@@ -9339,7 +9346,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
       const dos = s4>0 ? Math.round((eL+eT)/(s4/30)) : null;
       const dv = (a,b)=> b>0 ? (a/b-1)*100 : null, dt = v=> v==null ? '' : `<span class="delta ${v>=0?'up':'down'}">${v>=0?'▲':'▼'} ${Math.abs(Math.round(v))}%</span>`;
       const pct = v=> (Math.round(v*10)/10).toLocaleString('pt-BR');
-      const dosCls = dos==null ? '' : dos<20 ? 'r' : dos<=60 ? 'g' : dos<=90 ? 'a' : 'r';
+      const dosCls = dos==null ? '' : dosJC(dos);
       const tp = (l, val, unit, sub, cls)=>`<div class="kpi-card tp6${cls?' '+cls:''}"><div class="kpi-label">${l}</div><div class="kpi-value">${val}${unit?` <small style="font-size:12px; font-weight:500; color:var(--ink-500);">${unit}</small>`:''}</div><div class="kpi-note" style="color:var(--ink-500); font-size:11px;">${sub||''}</div></div>`;
       document.getElementById('stockflow-kpis').innerHTML =
         tp('Sell-out · mês', fmtInt(so), 'un.', `${dt(dv(so,soP))} vs ${pl} mesmos dias (${fmtInt(soP)}) · todos os canais`, 'hl') +
@@ -9457,7 +9464,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
           <li><b>Phase out</b> (${phaseOut}): a Vivo não compra mais. Esses modelos não entram na ruptura, em "lojas sem nenhum modelo" nem na sugestão de abastecimento.</li>
           <li><b>Lançamento (Y600 PRO):</b> aparece na barra de modelos do topo desde já, com o número de lojas do cluster na base de LOJAS. Só entra na ruptura e na disponibilidade quando a 1ª peça chega numa loja (estoque ou trânsito) — antes disso nenhuma loja conta como zerada nele.</li>
           <li><b>Venda do mês nas telas:</b> tabelas e cards mostram a venda do mês vigente (dia 1 até ontem).</li>
-          <li><b>DoS padrão (igual em todo o painel):</b> (loja + trânsito) ÷ venda média por dia dos <b>últimos 30 dias</b> (até a última venda ÷ 30). Com CD: (loja + trânsito + CD) ÷ a mesma venda. <b>Cores:</b> vermelho abaixo de 20 dias (vai faltar) · verde 20 a 60 · amarelo 60 a 90 · vermelho acima de 90 (excesso). A Sugestão de Envio e a Reversa continuam calculando a necessidade com a venda de 30 dias.</li>
+          <li><b>DoS padrão (igual em todo o painel):</b> (loja + trânsito) ÷ venda média por dia dos <b>últimos 30 dias</b> (até a última venda ÷ 30). Com CD: (loja + trânsito + CD) ÷ a mesma venda. <b>Cores (régua JOVI):</b> abaixo de 15 dias stock-out (vermelho) · 15 a 30 warning (amarelo) · 30 a 60 ok (verde) · 60 a 90 heavy (marrom) · acima de 90 overstock (cinza). A Sugestão de Envio e a Reversa continuam calculando a necessidade com a venda de 30 dias.</li>
           <li><b>E-commerce (venda online):</b> a venda online da Vivo sai do CD (canal CD na base de sell-out, inclusive a dark store). O estoque dos CDs e da dark store não conta como estoque de loja; a sugestão de envio usa só o estoque dos CDs Vivo (XXW#) de cada CDL.</li>
           <li><b>Checagem do arquivo de estoque:</b> a cada atualização o arquivo novo é comparado com o anterior (linhas repetidas, físico igual, trânsito repetido, quantidades dobradas). O aviso vem junto com a atualização, não aparece no painel.</li>
           <li><b>Lojas abertas:</b> as contas usam as <b>249 lojas abertas</b>. Loja marcada FECHADA na base de LOJAS (e a Internacional Guarulhos 1, fechada desde 23/11) fica fora. Lojas virtuais (EA, e-commerce) não contam como loja.</li>
@@ -9517,7 +9524,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
           T('Loja com estoque e sem nenhuma venda nas 4 semanas aparece sem DoS (—) ou "sem venda", porque o estoque não gira.','A store with stock and no sales in the 4 weeks shows no DoS (—) or "no sales", because stock is not turning.'))}
         ${card(T('DoS na Visão por Branch','DoS in the Branch View'), T('Na Visão por Branch o ritmo é o das 4 últimas semanas (segunda a domingo, a última pode estar em andamento), igual ao relatório semanal.','In the Branch View the pace is that of the last 4 weeks (Monday to Sunday, the last one may be in progress), like the weekly report.'),
           T('venda média/dia = venda das 4 semanas ÷ dias do período<br>DoS (inventory) = (loja + trânsito + WH) ÷ venda média/dia<br>DoS (4W) = (loja + trânsito) ÷ venda média/dia','average daily sales = 4-week sales ÷ days in the period<br>DoS (inventory) = (store + transit + WH) ÷ average daily sales<br>DoS (4W) = (store + transit) ÷ average daily sales'),
-          T('Aqui o período segue as semanas escolhidas na própria tela. Cores iguais ao resto do painel: vermelho abaixo de 20 dias, verde 20 a 60, amarelo 60 a 90, vermelho acima de 90.','Here the period follows the weeks chosen on screen. Same colors as the rest: red below 20 days, green 20–60, yellow 60–90, red above 90.'))}
+          T('Aqui o período segue as semanas escolhidas na própria tela. Cores pela régua JOVI, igual ao resto do painel: abaixo de 15 dias stock-out, 15 a 30 warning, 30 a 60 ok, 60 a 90 heavy, acima de 90 overstock.','Here the period follows the weeks chosen on screen. JOVI scale, same as the rest: below 15 days stock-out, 15–30 warning, 30–60 ok, 60–90 heavy, above 90 overstock.'))}
       </div>
 
       <div class="mt-sec">${T('Ruptura, lojas e produtividade','Stock-out, stores and productivity')}</div>
@@ -9727,9 +9734,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
     const prods = DATA.products.filter(p=>!p.is_accessory).sort((a,b)=>b.sales_30-a.sales_30);
     function statusPill(dos, hasSale){
       if(!hasSale) return { label:'sem venda (W/O SO)', color:GRAY, healthy:false };
-      if(dos<14) return { label:'<14', color:RED, healthy:false };
-      if(dos<=90) return { label:'14–90', color:GREEN, healthy:true };
-      return { label:'>90', color:'#1F1F1F', healthy:false };
+      const k = dosFx(dos); return { label:({out:'<15 · stock-out',warn:'15–30 · warning',ok:'30–60 · ok',heavy:'60–90 · heavy',over:'>90 · overstock'})[k], color:DOS_COR[k], healthy:k==='ok'||k==='warn'||k==='heavy' };
     }
     document.getElementById('modgrid-dos').innerHTML = prods.map(p=>{
       let transitTotal = 0;
@@ -9851,7 +9856,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
       let c, v;
       if(!estoque){ c='#1F1F1F'; v='0'; }
       else if(dos===null||dos===undefined){ c=RED; v='—'; }
-      else { v = dos.toString().replace('.',','); c = dos<60 ? GREEN : dos<=90 ? AMBER : RED; }
+      else { v = dos.toString().replace('.',','); c = dosJCol(dos); }
       return `<span class="bv-dot" style="background:${c}; display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px;"></span>${v}`;
     }
     { const wl = weekLabels(DATA.meta.reference_date), dd = iso=>iso.slice(8,10)+'/'+iso.slice(5,7);
@@ -12486,9 +12491,9 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
 
   // ---------------- MODEL ANALYSIS ----------------
   function dosColorScale(dos){
-    // régua padrão do painel: <20 vermelho (vai faltar) · 20–60 verde · 60–90 amarelo · >90 vermelho (excesso)
+    // régua JOVI: <15 stock-out · 15–30 warning · 30–60 ok · 60–90 heavy · >90 overstock
     if(dos===null || dos===undefined) return 'transparent';
-    if(dos<20) return 'rgba(228,3,46,.18)'; if(dos<=60) return 'rgba(26,148,99,.20)'; if(dos<=90) return 'rgba(201,127,15,.22)'; return 'rgba(228,3,46,.24)';
+    return DOS_BG[dosFx(dos)];
   }
 
 
@@ -13144,7 +13149,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
     const RT = {so, soC, fo, foC, meta: metaT, n: stores.length, at: nAt, oq: ownQ, st: cur ? stk(()=>true) : null, s4: s4of(()=>true)};
     const ND = {g:'N/A', so: so-RG.reduce((t,r)=>t+r.so,0), soC: soC-RG.reduce((t,r)=>t+r.soC,0), fo: fo-RG.reduce((t,r)=>t+r.fo,0), foC: foC-RG.reduce((t,r)=>t+r.foC,0)};
     const mxS = Math.max(1,...RG.map(r=>r.so));
-    const dosC = (st,s4)=>{ const d = dosStd(st,s4); return d==null?'<span class="rq-m">—</span>':`<span class="rq-t ${d<20?'r':d<=60?'g':d<=90?'a':'r'}">${d} d</span>`; };
+    const dosC = (st,s4)=>{ const d = dosStd(st,s4); return d==null?'<span class="rq-m">—</span>':`<span class="rq-t ${dosJC(d)}">${d} d</span>`; };
     const mPct = (v,mt)=> mt ? `<span class="rq-t ${v/mt>=exp*0.95?'g':v/mt>=exp*0.8?'a':'r'}">${f1(v/mt*100)}%</span>` : '<span class="rq-m">—</span>';
     const modsOf = g=>{ const P = {}; ALL.forEach(x=>{ if(x.rg===g){ if(x.d>=a0&&x.d<=a1) (P[x.p]=P[x.p]||{a:0,b:0}).a+=x.q; if(b0&&x.d>=b0&&x.d<=b1) (P[x.p]=P[x.p]||{a:0,b:0}).b+=x.q; } }); return Object.entries(P).filter(([,v])=>v.a||v.b).sort((x,y)=>y[1].a-x[1].a); };
     const rrow = (r,tot)=>`<tr class="${tot?'rm-tot':'ms-rr'}${msSt.rg===r.g?' on':''}" ${tot?'':`data-g="${r.g}"`}><td class="l">${tot?'':`<span class="sf-ar">${msSt.rg===r.g?'▾':'▸'}</span>`}<b>${tot?'Total':r.g}</b></td>
@@ -13604,7 +13609,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
     const f1 = v=>(Math.round(v*10)/10).toLocaleString('pt-BR'), pct = (a,b)=> b>0 ? f1(a/b*100)+'%' : '—';
     const gv = (a,b)=> b>0 ? (a/b-1)*100 : null, chip = v=> v==null ? '<span class="rq-m">—</span>' : `<span class="rq-v ${v>=0?'g':'r'}">${v>=0?'▲ +':'▼ '}${f1(v)}%</span>`;
     const dd = iso=>iso.slice(8,10)+'/'+iso.slice(5,7);
-    const dosT = v=> v==null ? '<span class="rq-m">—</span>' : `<span class="rq-t ${v<20?'r':v<=60?'g':v<=90?'a':'r'}">${v} d</span>`;
+    const dosT = v=> v==null ? '<span class="rq-m">—</span>' : `<span class="rq-t ${dosJC(v)}">${v} d</span>`;
     document.getElementById('ec-note').innerHTML = `Venda online da Vivo (canal CD da base de sell-out, com a dark store), só aparelhos. Regional e UF são do CD que faturou. Estoque = CDs Vivo + dark store (nacional). <b>Dados até ${lastD?dd(lastD):'—'}</b>.${regionalFilter?' · regional '+regionalFilter:''}${modelFilter?' · '+modelFilter.replace('JOVI ',''):''}`;
     document.getElementById('ec-k2').innerHTML = `
       <div class="rq-k main"><span>Sell-out ${cur.label}</span><b>${fmtInt(curVal)} <small>un.</small></b><em>${chip(gv(curVal,prevSame))} vs 1 a ${dLast} de ${prev?prev.label:''}</em></div>
@@ -13865,7 +13870,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
 
   function dosCorStyle(v){
     if(v===null||v===undefined) return '';
-    const color = v<7 ? RED : v<30 ? AMBER : v<=90 ? GREEN : '#1F1F1F';
+    const color = dosJCol(v);
     return `color:${color};font-weight:700;`;
   }
 
@@ -14959,7 +14964,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
     let c, v;
     if(!stock){ c='#1F1F1F'; v='0'; }
     else if(dos===null){ c='#D2322B'; v=`<span class="bv-ns">${bvEN()?'no sales':'s/ venda'}</span>`; }
-    else { v = dos>=999 ? '999+' : fmtInt(dos); c = dos<60 ? '#3E9C79' : dos<=90 ? '#E3B55A' : '#D2322B'; }
+    else { v = dos>=999 ? '999+' : fmtInt(dos); c = dosJCol(dos); }
     return `<span class="bv-dot" style="background:${c};"></span>${v}`;
   }
   function renderBranchView(){
@@ -16042,7 +16047,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
     const d = s.dos;
     if(s.estoque_loja<=0) return '<span class="dl-pill s-STOCK-OUT">STOCK-OUT</span>';
     if(d===null||d===undefined) return '<span class="dl-pill s-OVERSTOCK">SEM VENDA</span>';
-    const st = d<=30?'OK':d<=45?'WARNING':'OVERSTOCK';
+    const st = dosJSt(d);
     return `<span class="dl-dosv">${d>=90?'90+':fmtInt(d)}</span><span class="dl-pill s-${st}">${st}</span>`;
   }
   // ---- gráficos semanais das lojas Core (mesmo formato da aba Jovi Semanal, semanas de segunda a domingo) ----
@@ -16348,7 +16353,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
     const E = rows.map(r=>{ const so = SO4[r.g]||0, loja = r.est + r.tr, chain = loja + r.cd; return {g:r.g, n:r.n, loja, chain, so}; });
     const tC = E.reduce((a,e)=>a+e.chain,0) || 1, tS = E.reduce((a,e)=>a+e.so,0) || 1, tL = E.reduce((a,e)=>a+e.loja,0), tN = E.reduce((a,e)=>a+e.n,0);
     const dos = dosStd;
-    const dc = v=> v==null ? 'z' : v<20 ? 'r' : v<=60 ? 'g' : v<=90 ? 'a' : 'r';
+    const dc = v=> v==null ? 'z' : dosJC(v);
     const pf = v=>v.toFixed(1).replace('.',',');
     const row = (lab,n,ch,so,lj,tot)=>{ const ps = ch/tC*100, pv = so/tS*100, dl = ps-pv, d1 = dos(lj,so), d2 = dos(ch,so);
       return `<tr${tot?' class="tot"':''}><td class="l"><b>${lab}</b></td><td>${fmtInt(n)}</td><td class="sep">${fmtInt(ch)}</td><td>${pf(ps)}%</td><td class="sep">${fmtInt(so)}</td><td>${pf(pv)}%</td>
@@ -16356,7 +16361,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
     E.sort((a,b)=>b.so-a.so);
     cb.innerHTML = `<div class="rq-wrap"><table class="rq-tb eq-tb"><thead><tr><th class="l">Regional</th><th>Lojas</th><th class="sep">Estoque <small>loja + trânsito + CD</small></th><th>% do estoque</th><th class="sep">Sell-out <small>${wLab}</small></th><th>% do sell-out</th><th class="sep">Delta <small>% estoque − % venda</small></th><th class="sep">DoS loja</th><th>DoS com CD</th></tr></thead>
       <tbody>${E.map(e=>row(e.g,e.n,e.chain,e.so,e.loja)).join('')}</tbody><tfoot>${row('Rede',tN,tC,tS,tL,true)}</tfoot></table></div>
-      <div class="rq-leg"><span><i class="r"></i>abaixo de 20 dias (vai faltar)</span><span><i class="g"></i>20 a 60</span><span><i class="a"></i>60 a 90</span><span><i class="r"></i>acima de 90 (excesso)</span><span>· Delta <b style="color:#C0231A">+</b> = a regional tem mais estoque do que a parte dela na venda (sobra) · <b style="color:#0B7A3B">−</b> = menos estoque do que vende (pode faltar) · DoS = estoque ÷ venda média por dia das 4 semanas</span></div>`;
+      <div class="rq-leg"><span><i style="background:#C8352E"></i>abaixo de 15 dias (stock-out)</span><span><i style="background:#B97A00"></i>15 a 30 (warning)</span><span><i style="background:#1D8A4E"></i>30 a 60 (ok)</span><span><i style="background:#8A5A00"></i>60 a 90 (heavy)</span><span><i style="background:#5B5F73"></i>acima de 90 (overstock)</span><span>· Delta <b style="color:#C0231A">+</b> = a regional tem mais estoque do que a parte dela na venda (sobra) · <b style="color:#0B7A3B">−</b> = menos estoque do que vende (pode faltar) · DoS = estoque ÷ venda média por dia das 4 semanas</span></div>`;
     // ---------- promotores por regional ----------
     const pb = document.getElementById('rg-prom');
     if(pb){ const SO = SOk;
@@ -16373,7 +16378,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
       const sub = '<th class="sep2">Lojas</th><th>Estoque</th><th>Sell-out</th><th>DoS loja</th>';
       pb.innerHTML = `<div class="rq-wrap"><table class="rq-tb eq-tb pr-tb"><thead><tr class="grp"><th></th><th></th><th colspan="4" class="sep2">Full time</th><th colspan="4" class="sep2">Part time</th><th colspan="4" class="sep2">Sem promotor</th></tr>
         <tr><th class="l">Regional</th><th>Lojas</th>${sub}${sub}${sub}</tr></thead><tbody>${P.map(r=>ln(r)).join('')}</tbody><tfoot>${ln(T,true)}</tfoot></table></div>
-        <div class="rq-leg"><span><i class="r"></i>abaixo de 20 dias</span><span><i class="g"></i>20 a 60</span><span><i class="a"></i>60 a 90</span><span><i class="r"></i>acima de 90</span><span>· sell-out ${wLab} · DoS = (loja + trânsito) ÷ venda média por dia das 4 semanas</span></div>`; }
+        <div class="rq-leg"><span><i style="background:#C8352E"></i>abaixo de 15 dias (stock-out)</span><span><i style="background:#B97A00"></i>15 a 30 (warning)</span><span><i style="background:#1D8A4E"></i>30 a 60 (ok)</span><span><i style="background:#8A5A00"></i>60 a 90 (heavy)</span><span><i style="background:#5B5F73"></i>acima de 90 (overstock)</span><span>· sell-out ${wLab} · DoS = (loja + trânsito) ÷ venda média por dia dos últimos 30 dias</span></div>`; }
   }
   function renderRegCards(){
     const host = document.getElementById('rg-cards'); if(!host) return;
@@ -16410,7 +16415,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
       const pts = arr.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1));
       return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polygon points="${x(0)},${h-2} ${pts.slice(0,-1).join(' ')} ${x(n-2)},${h-2}" fill="rgba(102,0,153,.10)"/><polyline fill="none" stroke="#660099" stroke-width="2" points="${pts.slice(0,-1).join(' ')}"/><polyline fill="none" stroke="#660099" stroke-width="2" stroke-dasharray="3 3" points="${pts.slice(-2).join(' ')}"/>${arr.map((v,i)=>i>=n-2?`<circle cx="${x(i)}" cy="${y(v)}" r="2.6" fill="${i===n-1?'#fff':'#660099'}" stroke="#660099" stroke-width="1.5"/>`:'').join('')}</svg>`; };
     const chip = (v,good,warn,inv)=>{ if(v==null) return 'gray'; return inv ? (v<=good?'g':v<=warn?'a':'r') : (v>=good?'g':v>=warn?'a':'r'); };
-    const dosC = v=> v==null ? 'gray' : v<20 ? 'r' : v<=60 ? 'g' : v<=90 ? 'a' : 'r';
+    const dosC = v=> v==null ? 'gray' : dosJC(v);
     document.getElementById('rg-note').textContent = `Venda das lojas próprias do cadastro · mês até ${dd(REF)} comparado com os mesmos ${dMes} dias de ${pm.slice(5,7)}/${pm.slice(0,4)} · ruptura = modelos em linha do cluster zerados (phase out não conta)${modelFilter?' · modelo '+modelFilter.replace('JOVI ',''):''}`;
     rows.sort((a,b)=>b.o.mes-a.o.mes);
     const T = {mes:rows.reduce((a,r)=>a+r.o.mes,0), pmes:rows.reduce((a,r)=>a+r.o.pmes,0), proj:rows.reduce((a,r)=>a+r.proj,0), n:rows.reduce((a,r)=>a+r.n,0), prom:rows.reduce((a,r)=>a+r.prom,0), est:rows.reduce((a,r)=>a+r.est,0), tr:rows.reduce((a,r)=>a+r.tr,0), cd:rows.reduce((a,r)=>a+r.cd,0), d30:rows.reduce((a,r)=>a+r.o.d30,0), ls:rows.reduce((a,r)=>a+r.o.ls.size,0), wk:wks.map((_,i)=>rows.reduce((a,r)=>a+r.o.wk[i],0))};
@@ -16419,7 +16424,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
     const ok = rows.filter(r=>r.cr!=null), best = ok.length? ok.reduce((a,b)=>b.cr>a.cr?b:a) : null, worst = ok.length? ok.reduce((a,b)=>b.cr<a.cr?b:a) : null;
     const rupW = rows.length? rows.reduce((a,b)=>b.rup>a.rup?b:a) : null;
     const pc = v=> v==null ? '<span class="rq-m">—</span>' : `<span class="rq-v ${v>=0?'g':'r'}">${v>=0?'▲ +':'▼ '}${f1(v)}%</span>`;
-    const tone = (v,k)=>{ if(v==null) return ''; if(k==='dos') return v<20?'r':v<=60?'g':v<=90?'a':'r'; if(k==='rup') return v<=10?'g':v<=25?'a':'r'; if(k==='ativ') return v>=70?'g':v>=50?'a':'r'; return ''; };
+    const tone = (v,k)=>{ if(v==null) return ''; if(k==='dos') return dosJC(v); if(k==='rup') return v<=10?'g':v<=25?'a':'r'; if(k==='ativ') return v>=70?'g':v>=50?'a':'r'; return ''; };
     const bestOf = (k,desc)=>{ const v = rows.map(r=>r[k]).filter(x=>x!=null); return v.length? (desc?Math.max(...v):Math.min(...v)) : null; };
     const bP = bestOf('prod',true), bA = bestOf('ativ',true), bR = bestOf('rup',false);
     const mxMes = Math.max(1, ...rows.map(r=>Math.max(r.o.mes, r.proj)));
@@ -16569,13 +16574,11 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
   function storeStatus(s, dosCalc, avgN){
     if(s.estoque_loja<=0) return 'STOCK-OUT';
     if(avgN===0) return 'OVERSTOCK';
-    if(s.estoque_loja<3) return 'STOCK-OUT';
+    if(s.estoque_loja<=1) return 'STOCK-OUT';
     if(dosCalc===null) return 'OK';
-    if(dosCalc<=30) return 'OK';
-    if(dosCalc<=45) return 'WARNING';
-    return 'OVERSTOCK';
+    return dosJSt(dosCalc);
   }
-  const DL_STATUS_COLOR = { 'STOCK-OUT':RED, 'WARNING':AMBER, 'OK':GREEN, 'OVERSTOCK':'#1F1F1F' };
+  const DL_STATUS_COLOR = { 'STOCK-OUT':DOS_COR.out, 'WARNING':DOS_COR.warn, 'OK':DOS_COR.ok, 'HEAVY':DOS_COR.heavy, 'OVERSTOCK':DOS_COR.over };
 
   let sparkGradId = 0;
   function sparklineSvg(values){
@@ -17050,7 +17053,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
       const pl = p=> `<span class="cmb-p ${p===null||p>0?'up':p<0?'dn':''}">${p===null?'novo':p===0?'=':(p>0?'▲ +':'▼ ')+String(Math.abs(p)).replace('.',',')+'%'}</span>`;
       const tot = {r:'Total', byWeek:{}, t:true}; M.forEach(k=>tot.byWeek[k]=regRows.reduce((a,x)=>a+(x.byWeek[k]||0),0)); tot.estoque = regRows.reduce((a,x)=>a+x.estoque,0); tot.dos = tot.byWeek[wLast]>0 ? Math.round(tot.estoque/(tot.byWeek[wLast]/7)*10)/10 : null;
       box.innerHTML = trendTable([...regRows].sort((x,y)=>y.vLast-x.vLast).concat([tot]).map(x=>({name:x.r, total:!!x.t, v:M.map(k=>x.byWeek[k]||0),
-          extra:`<b>${fmtInt(x.estoque)}</b> <span class="jsr-dos ${x.dos==null?'':x.dos<30?'r':x.dos>90?'y':'g'}">${x.dos==null?'—':Math.round(x.dos)+' dias'}</span>`})),
+          extra:`<b>${fmtInt(x.estoque)}</b> <span class="jsr-dos ${x.dos==null?'':dosJC(x.dos)}">${x.dos==null?'—':Math.round(x.dos)+' dias'}</span>`})),
         M.map(k=>`${isoWeekLabel(k)}<small>${fmtDate(k).slice(0,5)}</small>`), {first:'Regional', extraHead:'Estoque + CD · DoS'})
         + `<div class="cmc-n">Fundo mais forte = semana de maior venda da regional. DoS = estoque (loja + trânsito + CD) ÷ venda média por dia da última semana.</div>`;
     } }
@@ -17102,7 +17105,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
     const nAllowed = prods.length;
     const nZero = prods.filter(p=>p.zerado).length;
     const rupturaPct = nAllowed>0 ? Math.round(nZero/nAllowed*100) : 0;
-    const dosLow = s.dos!==null && s.dos!==undefined && s.dos<14;
+    const dosLow = s.dos!==null && s.dos!==undefined && s.dos<15;
     const estoqueBaixo = rupturaPct>=30 || dosLow;
     const vendaFraca = s.growth_month!==null && s.growth_month!==undefined && s.growth_month<-15;
     if(estoqueBaixo && vendaFraca) return `<span style="color:${RED};">Pouco estoque</span> + <span style="color:${AMBER};">venda fraca</span> <span class="muted" style="font-size:10.5px;">(${rupturaPct}% zerado)</span>`;
@@ -17269,7 +17272,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
       const per = perOf(s), tot = per.reduce((a,b)=>a+b,0), disp = (s.estoque_loja||0)+(s.transferencia||0);
       const dosB = avgD>0 ? avgD : s.avg_daily_30, dos = dosB>0 ? Math.round(disp/dosB) : null;
       let status = storeStatus(s, dos, Math.round(avgD*10)/10);
-      if(MF && inClu(s)!=='Y' && !(s.allowed_products||[]).includes(MF) && !(s.estoque_loja>0)) status = 'FORA'; else if(MF && (s.estoque_loja||0)>0 && status==='STOCK-OUT') status = !(avgD>0) ? 'OVERSTOCK' : dos==null||dos<=30 ? 'OK' : dos<=45 ? 'WARNING' : 'OVERSTOCK'; // num modelo só, 1–2 peças não é ruptura
+      if(MF && inClu(s)!=='Y' && !(s.allowed_products||[]).includes(MF) && !(s.estoque_loja>0)) status = 'FORA'; else if(MF && (s.estoque_loja||0)>0 && status==='STOCK-OUT') status = !(avgD>0) ? 'OVERSTOCK' : dos==null ? 'OK' : dosJSt(dos); // num modelo só: régua JOVI
       return {s, per, tot, avgW: t4/4, avgD, dos, inf: dos===null && disp>0, status, cd: cdOf(s), spark: wk.slice(-12).map(w=>w.qty), clu: sdClu(s), cluN: sdClu(s).length+' modelos', prom: s.promotor==='FULL TIME'?'Full time':s.promotor==='PART TIME'?'Part time':'—'}; });
     const uniq = f=>[...new Set(rows.map(f).filter(v=>v && v!=='—'))].sort();
     const fr = rows.filter(r=>{ const s = r.s;
@@ -17289,9 +17292,9 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
         ${labels.map((l,i)=>th('p'+i,l,'gw')).join('')}${th('tot','Total '+nPer+(sdMode==='m'?'m':'s'),'gw b')}<th class="gw">12 semanas</th>${th('avg','4 sem. / semana','gw')}${sdAvg?'<th class="gw">4 sem. / dia</th>':''}${th('dos','Dias','gd')}<th class="gd">Status</th></tr>
       <tr class="g3"><th class="l">${sel('core',['Com promotor','Lojas core'],'Todas as lojas')}</th><th>${sel('reg',uniq(r=>r.s.regional),'Todas')}</th><th>${sel('br',uniq(r=>r.s.cluster),'Todas')}</th><th>${sel('uf',uniq(r=>r.s.uf),'Todos')}</th><th>${sel('cd',uniq(r=>r.s.cdl),'Todos')}</th>${MF?`<th>${sel('yn',['Y','N'],'Todos')}</th>`:''}<th>${sel('prom',uniq(r=>r.prom),'Todos')}</th><th class="gs" colspan="4"></th><th class="gw" colspan="${nPer+3+(sdAvg?1:0)}"></th><th class="gd" colspan="2"></th></tr>`;
     // total
-    const S = (f)=>fr.reduce((a,r)=>a+f(r),0), dv = fr.map(r=>r.dos).filter(v=>v!=null), dAvg = dv.length ? Math.round(dv.reduce((a,b)=>a+b,0)/dv.length) : null;
+    const S = (f)=>fr.reduce((a,r)=>a+f(r),0), _sd = fr.reduce((a,r)=>a+(r.avgD||0),0), dAvg = _sd>0 ? Math.round(fr.reduce((a,r)=>a+(r.s.estoque_loja||0)+(r.s.transferencia||0),0)/_sd) : null;
     const nStock = fr.filter(r=>r.status==='STOCK-OUT').length, nOver = fr.filter(r=>r.status==='OVERSTOCK').length;
-    const stTag = st=>`<span class="sd-st ${st==='STOCK-OUT'?'r':st==='WARNING'?'y':st==='OK'?'g':'k'}"><i></i>${SD_PT[st]||st}</span>`;
+    const stTag = st=>`<span class="sd-st ${st==='STOCK-OUT'?'r':st==='WARNING'?'y':st==='OK'?'g':st==='HEAVY'?'h':'k'}"><i></i>${SD_PT[st]||st}</span>`;
     const tot = `<tr class="sd-tot"><td class="l">Total · ${fmtInt(fr.length)} lojas</td><td colspan="${MF?6:5}"><small>${nStock} em ruptura · ${nOver} em excesso</small></td><td class="gs">${fmtInt(S(r=>r.s.estoque_loja||0))}</td><td class="gs">${fmtInt(S(r=>r.s.transferencia||0))}</td><td class="gs b">${fmtInt(S(r=>(r.s.estoque_loja||0)+(r.s.transferencia||0)))}</td><td class="gs">—</td>
       ${labels.map((_,i)=>`<td class="gw">${fmtInt(S(r=>r.per[i]))}</td>`).join('')}<td class="gw b">${fmtInt(S(r=>r.tot))}</td><td class="gw"></td><td class="gw">${f1n(S(r=>r.avgW))}</td>${sdAvg?`<td class="gw">${f1n(S(r=>r.avgD))}</td>`:''}<td class="gd b">${dAvg==null?'—':dAvg}</td><td class="gd"></td></tr>`;
     $('dl-body').innerHTML = fr.map(r=>{ const s = r.s, mxs = Math.max(1,...r.spark);
@@ -17301,7 +17304,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
         <td>${r.prom==='—'?'<span class="muted">—</span>':`<span class="sd-pr ${r.prom==='Full time'?'ft':'pt'}"><i></i>${r.prom}</span>`}</td>
         <td class="gs">${fmtInt(s.estoque_loja||0)}</td><td class="gs">${fmtInt(s.transferencia||0)}</td><td class="gs b">${fmtInt((s.estoque_loja||0)+(s.transferencia||0))}</td><td class="gs mu">${fmtInt(r.cd)}</td>
         ${r.per.map(v=>`<td class="gw">${fmtInt(v)}</td>`).join('')}<td class="gw b">${fmtInt(r.tot)}</td><td class="gw">${sp}</td><td class="gw">${f1n(r.avgW)}</td>${sdAvg?`<td class="gw">${f1n(r.avgD)}</td>`:''}
-        <td class="gd b ${r.status==='STOCK-OUT'?'tr':r.status==='WARNING'?'ty':r.status==='OK'?'tg':''}">${r.dos!=null?fmtInt(r.dos):(r.inf?'90+':'—')}</td><td class="gd">${stTag(r.status)}</td></tr>` + (sdOpen===s.code ? sdModRow(s) : ''); }).join('') + tot;
+        <td class="gd b ${r.status==='STOCK-OUT'?'tr':r.status==='WARNING'?'ty':r.status==='OK'?'tg':r.status==='HEAVY'?'ty':''}">${r.dos!=null?fmtInt(r.dos):(r.inf?'90+':'—')}</td><td class="gd">${stTag(r.status)}</td></tr>` + (sdOpen===s.code ? sdModRow(s) : ''); }).join('') + tot;
     // eventos
     { const nCol = [...$('sd-head').querySelector('tr.g2').children].reduce((a,c)=>a+(+(c.getAttribute('colspan')||1)),0);
       $('dl-body').querySelectorAll('tr.sd-mx > td').forEach(td=>td.colSpan = nCol);
@@ -17350,10 +17353,10 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
     const L = [...P].filter(p=>!/BUDS|TWS/i.test(p)).map(p=>{ const y = (s.products||[]).find(z=>z.product===p) || {}; const e = y.estoque||0, t = y.transferencia||0, q = v4[p]||0, d = dosStd(e+t, q);
         const inC = clu.has(p), po = PHASE_OUT_PRODUCTS.has(p);
         const pr = DATA.products.find(z=>z.product===p) || {}, launched = ((pr.store_stock||0)+(pr.cd_stock||0)+(pr.sales_4w||0))>0, novo = !(pr.sales_4w>0);
-        const st = !inC && !(e+t) ? 'FORA' : e+t<=0 ? 'STOCK-OUT' : q===0 ? (novo ? 'NOVO' : 'OVERSTOCK') : d<=30 ? 'OK' : d<=45 ? 'WARNING' : 'OVERSTOCK';
+        const st = !inC && !(e+t) ? 'FORA' : e+t<=0 ? 'STOCK-OUT' : q===0 ? (novo ? 'NOVO' : 'OVERSTOCK') : (e+t)<=1 ? 'STOCK-OUT' : dosJSt(d);
         return {p, e, t, q, d, inC, po, st, cd: cdP[p]||0, show: e+t>0 || q>0 || (inC && !po && launched)}; }).filter(r=>r.show)
       .sort((a,b)=>(b.e+b.t)-(a.e+a.t) || b.q-a.q);
-    const stTag = st=>`<span class="sd-st ${st==='STOCK-OUT'?'r':st==='WARNING'?'y':st==='OK'?'g':'k'}"><i></i>${SD_PT[st]||st}</span>`;
+    const stTag = st=>`<span class="sd-st ${st==='STOCK-OUT'?'r':st==='WARNING'?'y':st==='OK'?'g':st==='HEAVY'?'h':'k'}"><i></i>${SD_PT[st]||st}</span>`;
     const tE = L.reduce((a,r)=>a+r.e,0), tT = L.reduce((a,r)=>a+r.t,0), tQ = L.reduce((a,r)=>a+r.q,0);
     return `<tr class="sd-mx"><td><div class="sd-mxw"><div class="sd-mxh"><b>${s.name}</b> · por modelo <span>venda = últimos 30 dias (${W.ini.slice(8,10)}/${W.ini.slice(5,7)} a ${W.fim.slice(8,10)}/${W.fim.slice(5,7)}) · CD = estoque principal do ${s.cdl||'CD'}</span></div>
       <table class="sd-mxt"><thead><tr><th class="l">Modelo</th><th>Cluster</th><th>Loja</th><th>Trânsito</th><th>Total</th><th>CD</th><th>Venda 4 sem.</th><th>DoS</th><th>Status</th></tr></thead><tbody>
@@ -17365,7 +17368,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
     const h = L.header, ic = h.indexOf('CÓD. LOJA'), row = (sdClu._m || (sdClu._m = Object.fromEntries(L.rows.map(r=>[String(r[ic]), r]))))[String(s.code)];
     if(!row) return (s.allowed_products||[]); return h.map((c,i)=>/^JOVI /.test(c) && String(row[i]).toUpperCase()==='Y' && !PHASE_OUT_PRODUCTS.has(c) ? c : null).filter(Boolean); }
   const sdShort = p=>p.replace(/^JOVI /,'').replace(/ 5G| \d+GB/g,'');
-  const SD_PT = {'STOCK-OUT':'RUPTURA', WARNING:'ATENÇÃO', OK:'OK', OVERSTOCK:'EXCESSO', FORA:'FORA DO CLUSTER', NOVO:'LANÇAMENTO'};
+  const SD_PT = {'STOCK-OUT':'RUPTURA', WARNING:'ATENÇÃO', OK:'OK', HEAVY:'PESADO', OVERSTOCK:'EXCESSO', FORA:'FORA DO CLUSTER', NOVO:'LANÇAMENTO'};
   function f1n(v){ return (Math.round(v*10)/10).toLocaleString('pt-BR',{minimumFractionDigits:1, maximumFractionDigits:1}); }
   ['dl-search','dl-status','dl-weeks'].forEach(id=>{
     document.getElementById(id).addEventListener('input', ()=>{ sdExtra = 0; renderDetalheLojas(baseStores()); });
@@ -17558,7 +17561,7 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
         <td>${r.s.promotor?`<span class="emb-pr">${r.s.promotor.toLowerCase()}</span>`:'<span class="muted">sem promotor</span>'}</td>
         <td class="c">${f2(r.pb)} → <b>${f2(r.pa)}</b></td><td class="c"><b style="color:${r.gain>0?'#0B7A3B':r.gain<0?'#C0231A':'#6b7280'};">${r.gain>0?'+':''}${f2(r.gain)}</b><div class="clz-sub">${r.g==null?(r.pa>0?'nova venda':'—'):(r.g>0?'+':'')+f1(r.g)+'%'}</div></td>
         <td class="c">${spark(r.o)}</td><td class="c"><b style="${r.o.a?'':'color:#C0231A'}">${r.o.a}</b> un.<div class="clz-sub">${r.last?'última: '+r.last.slice(8,10)+'/'+r.last.slice(5,7):'sem venda nos últimos dias'}</div></td><td class="c">${r.est}${r.tr?` <span class="muted">· ${r.tr}</span>`:''}</td>
-        <td class="c">${r.dos==null?'<span class="muted">—</span>':`<b style="color:${r.dos<10?'#C0231A':r.dos<20?'#B5470B':'#0B7A3B'};">${Math.round(r.dos)}</b>`}</td>
+        <td class="c">${r.dos==null?'<span class="muted">—</span>':`<b style="color:${dosJCol(r.dos)};">${Math.round(r.dos)}</b>`}</td>
         <td>${r.zer.length?r.zer.map(z=>`<span class="clz-st r" style="padding:2px 8px; margin:1px;">${z}</span>`).join(''):'<span class="clz-st g" style="padding:2px 8px;">ok</span>'}</td></tr>`).join('')
       + (L.length?'':'<tr><td colspan="11" class="clz-empty">Nenhuma loja nesse filtro.</td></tr>') + '</tbody>';
     document.querySelectorAll('#emb-ini-lojas th.emb-sort').forEach(t=>t.onclick = ()=>{ embLjSort = t.dataset.k; renderEmbIni(); });
