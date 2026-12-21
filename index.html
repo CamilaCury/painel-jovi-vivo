@@ -6406,7 +6406,8 @@ function embTag(s){ return s&&s.embaixador ? '<span class="emb-tag" title="Loja 
     const stOf = (s,p)=>{ const x = (s.products||[]).find(y=>y.product===p)||{}; return parSt(x.estoque, x.transferencia, so30sp[s.code+'|'+p]||0, everSold.has(s.code), modEverS.has(s.code+'|'+p)); };
     function agg(L){ const o = {n:0, est:0, tr:0, s4:0, pairs:0, zero:0, over:0, act:0, u30:0, actP:0, u30p:0, zb:{}, woso:0, nr:0, lojOut:0, lojRule:0};
       L.forEach(s=>{ const cl = !modelFilter || inCl(s); if(cl) o.n++;
-        (s.products||[]).forEach(x=>{ if(!mods.includes(x.product)) return; o.est += x.estoque||0; o.tr += x.transferencia||0; o.s4 += so30sp[s.code+'|'+x.product]||0; });
+        (s.products||[]).forEach(x=>{ if(!mods.includes(x.product)) return; o.est += x.estoque||0; o.tr += x.transferencia||0; });
+        mods.forEach(p=>{ o.s4 += so30sp[s.code+'|'+p]||0; });
         let inR = false, anyOut = false; mods.forEach(p=>{ if(!(s.allowed_products||[]).includes(p) || PO.has(p)) return; const st = stOf(s,p); if(st==='woso'){ o.woso++; return; } if(st==='nr'){ o.nr++; return; } o.pairs++; inR = true; if(st==='out'){ o.zero++; anyOut = true; o.zb[p] = (o.zb[p]||0)+1; } if(st==='over') o.over++; });
         if(inR){ o.lojRule++; if(anyOut) o.lojOut++; }
         if(so30[s.code]){ o.act++; o.u30 += so30[s.code]; } if(so30p[s.code]){ o.actP++; o.u30p += so30p[s.code]; } });
